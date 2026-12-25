@@ -61,7 +61,7 @@ def _seed_defaults_if_empty():
             ("Rohit Sharma", "Business Owner", "RS", "Our wholesale e-commerce website and stock tracker run smoothly every day. Great support!"),
             ("Dr. Priya Mehta", "Clinic Director", "PM", "Viswik built our clinic appointment software cleanly and quickly. Our staff learned it on day one."),
             ("Neha Verma", "R&D Consultant", "NV", "Excellent patent-ready PoC documentation and reliable maintenance support whenever we need updates."),
-            ("Vikram Gupta", "Startup Founder", "VG", "Starting at INR 2,000 + hosting made it easy for our startup to launch fast with zero hidden costs."),
+            ("Vikram Gupta", "Startup Founder", "VG", "Transparent upfront pricing and reliable support made it easy for our startup to launch fast with zero hidden costs."),
         ]
         for idx, (name, occ, init, quote) in enumerate(defaults, start=1):
             Testimonial.objects.create(name=name, occupation=occ, initials=init, quote=quote, display_order=idx)
@@ -69,7 +69,7 @@ def _seed_defaults_if_empty():
     if not HomeSolutionShowcase.objects.exists():
         HomeSolutionShowcase.objects.create(
             title="Websites, Applications & Custom Software",
-            description="Clean, scalable digital products starting from INR 2,000 + hosting charges.",
+            description="Clean, scalable digital products tailored to your workflow.",
             highlight_points="Websites & Portals: Business, educational, and personal websites\nWeb & Mobile Apps: Management dashboards, e-commerce, and ordering\nBackend & Automation: Databases, APIs, and workflow scripts",
             image_url="/static/images/project-web.svg",
             display_order=1,
@@ -77,7 +77,7 @@ def _seed_defaults_if_empty():
 
     if not ServiceItem.objects.exists():
         services = [
-            ("SERVICE 01 • FROM ₹2,000", "Website Development", "Simple, fast, and responsive websites & software starting from INR 2,000 + hosting charges only.", "Company & organization websites\nPersonal portfolios & resumes\nEducational & event portals", "From ₹2,000 + Hosting", "Django / HTML"),
+            ("SERVICE 01", "Website Development", "Simple, fast, and responsive websites & software tailored to your business goals.", "Company & organization websites\nPersonal portfolios & resumes\nEducational & event portals", "Websites", "Responsive"),
             ("SERVICE 02", "Custom Software & Web Apps", "Tailored software systems designed to manage data, users, billing, inventory, and operations.", "Desktop & browser-based tools\nAdmin dashboards & reporting\nDatabase design & APIs", "Web Apps", "Databases"),
             ("SERVICE 03", "Mobile & Client Applications", "Practical applications built for customers, field staff, students, and internal teams.", "Android & cross-platform apps\nBooking, tracking & service apps\nOffline-friendly field utilities", "Mobile Apps", "Utilities"),
             ("SERVICE 04", "Business Suggestion & Planning", "Practical guidance to help you turn a rough idea into a clear, cost-effective software plan.", "Choosing the right tech & budget\nFeature roadmap & scope clarity\nDigital workflow suggestions", "Consulting", "Planning"),
@@ -89,7 +89,7 @@ def _seed_defaults_if_empty():
     if not ProjectStage.objects.exists():
         stages = [
             (1, "Discovery", "Discuss your goal, share business suggestions, and map the right software path."),
-            (2, "Proposal", "Clear feature list, timeline, and transparent cost starting INR 2,000 + hosting."),
+            (2, "Proposal", "Clear feature list, timeline, and transparent upfront cost estimate."),
             (3, "Blueprint", "Design page layouts, database models, and architecture before coding."),
             (4, "Development", "Write clean, secure code module by module with regular progress updates."),
             (5, "Testing & QA", "Verify security, speed, and real workflows, then share a live preview."),

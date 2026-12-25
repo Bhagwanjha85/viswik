@@ -246,7 +246,7 @@ class HomeSolutionShowcase(models.Model):
 class ServiceItem(models.Model):
     """Editable service cards for Our Services page."""
 
-    badge_label = models.CharField(max_length=60, blank=True, help_text="e.g. SERVICE 01 • FROM ₹2,000")
+    badge_label = models.CharField(max_length=60, blank=True, help_text="e.g. SERVICE 01")
     title = models.CharField(max_length=140)
     description = models.TextField()
     features = models.TextField(blank=True, help_text="One bullet point per line")

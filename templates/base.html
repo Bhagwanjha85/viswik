@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}Viswik — Software Engineering &amp; Digital Solutions{% endblock %}</title>
   <meta name="description"
-    content="{% block meta_description %}Viswik builds custom software, websites, and web applications starting from INR 2,000 + hosting charges only. Contact anytime.{% endblock %}">
+    content="{% block meta_description %}Viswik builds custom software, websites, mobile applications, ERP/CRM systems, and digital growth solutions tailored to your business. Contact anytime.{% endblock %}">
   <link rel="icon" type="image/svg+xml" href="{% static 'images/viswik-logo.svg' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,8 @@
       <div class="top-strip-right">
         <a href="tel:+919931822789" class="top-strip-link">+91 99318 22789</a>
         <a href="{% url 'contact' %}" class="top-strip-cta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            aria-hidden="true">
             <rect x="2" y="4" width="20" height="16" rx="2" />
             <polyline points="22,6 12,13 2,6" />
           </svg>
@@ -75,138 +76,14 @@
     {% block content %}{% endblock %}
   </main>
 
-  <!-- Viswik Floating Chatbot Icon -->
-  <button id="chatbotLauncher" class="chatbot-launcher" type="button" aria-label="Open Viswik Assistant"
-    aria-expanded="false">
-    <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik Chat" width="38" height="38">
-  </button>
-
-  <!-- Viswik Chatbot Popup -->
-  <section id="viswikChatbot" class="chatbot-popup" aria-label="Viswik Support Chatbot" hidden>
-    <div class="chatbot-header">
-      <div class="chatbot-brand">
-        <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="28" height="28">
-        <div>
-          <strong>Viswik Assistant</strong>
-        </div>
-      </div>
-      <div class="chatbot-top-actions">
-        <button id="chatFaqBtn" type="button" class="chat-top-btn" aria-expanded="false">FAQ</button>
-        <button id="chatContactBtn" type="button" class="chat-top-btn" aria-expanded="false">Contact</button>
-        <button id="chatCloseBtn" type="button" class="chat-close-btn" aria-label="Close Chatbot">&times;</button>
-      </div>
-    </div>
-
-    <!-- Full-Area Dropdown Panels for FAQ / Contact -->
-    <div id="chatFaqPanel" class="chatbot-full-dropdown" hidden>
-      <h4>Frequently Asked Questions</h4>
-      <div class="chat-faq-list">
-        <button type="button" class="chat-faq-q"
-          data-q="What is your starting price for a website or software?">Starting price for website or
-          software?</button>
-        <button type="button" class="chat-faq-q" data-q="What services does Viswik provide?">What services does Viswik
-          provide?</button>
-        <button type="button" class="chat-faq-q" data-q="Do you build patent-ready prototypes and R&D projects?">Do you
-          build patent-ready prototypes?</button>
-        <button type="button" class="chat-faq-q" data-q="Do you provide maintenance and hosting support?">Do you provide
-          maintenance &amp; hosting?</button>
-        <button type="button" class="chat-faq-q" data-q="How long does it take to build a website or app?">How long does
-          a project take?</button>
-        <button type="button" class="chat-faq-q" data-q="Do you help students with final year projects?">Do you help
-          students with projects?</button>
-      </div>
-    </div>
-
-    <div id="chatContactPanel" class="chatbot-full-dropdown" hidden>
-      <h4>Contact Viswik Anytime</h4>
-      <p>Reach us directly for software, websites, apps, or patent-ready R&amp;D builds:</p>
-      <ul class="clean-list mt-16">
-        <li><strong>Email:</strong> contact@viswik.in</li>
-        <li><strong>Phone / WhatsApp:</strong> <a href="tel:+919931822789" style="color: #2563EB; font-weight: 600;">+91
-            99318 22789</a>, <a href="tel:+919905498038" style="color: #2563EB; font-weight: 600;">+91 99054 98038</a>
-        </li>
-        <li><strong>Availability:</strong> 24/7 Inquiry Support</li>
-      </ul>
-      <div class="mt-16">
-        <a href="{% url 'contact' %}" class="btn btn-primary" style="width: 100%;">Open Full Contact Form</a>
-      </div>
-    </div>
-
-    <!-- Chat Messages -->
-    <div id="chatMessages" class="chatbot-messages">
-      <div class="chat-msg chat-bot">
-        Hello! Welcome to <strong>Viswik</strong>. Ask me about our software &amp; website pricing (starting INR 2,000 +
-        hosting), industries, patent-ready R&amp;D, or upload a file/photo.
-      </div>
-    </div>
-
-    <!-- Bottom Search / Voice (with Wave) / 2-Option Upload Bar -->
-    <div id="micWaveBar" class="mic-wave-bar" hidden>
-      <div class="mic-waves" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
-      <span class="mic-wave-text">Listening... Click mic again to stop</span>
-    </div>
-
-    <div id="chatUploadMenu" class="chat-upload-menu" hidden>
-      <button id="uploadPhotoBtn" type="button" class="chat-upload-opt">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="18" height="18" rx="2" />
-          <circle cx="8.5" cy="8.5" r="1.5" />
-          <path d="M21 15l-5-5L5 21" />
-        </svg>
-        Photos
-      </button>
-      <button id="uploadVideoBtn" type="button" class="chat-upload-opt">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <polygon points="23 7 16 12 23 17 23 7" />
-          <rect x="1" y="5" width="15" height="14" rx="2" />
-        </svg>
-        Videos
-      </button>
-      <button id="uploadDocBtn" type="button" class="chat-upload-opt">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-          <polyline points="14 2 14 8 20 8" />
-        </svg>
-        Files (PDF, Word, Excel)
-      </button>
-    </div>
-
-    <form id="chatInputForm" class="chatbot-input-bar chatgpt-bar" novalidate>
-      {% csrf_token %}
-      <input id="chatPhotoInput" type="file" accept="image/*" hidden>
-      <input id="chatVideoInput" type="file" accept="video/*" hidden>
-      <input id="chatDocInput" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.txt" hidden>
-      <button id="chatFileBtn" type="button" class="chat-icon-btn chat-plus-btn" title="Add photos, videos, or files"
-        aria-label="Add photos, videos, or files" aria-expanded="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-          stroke-linecap="round">
-          <line x1="12" y1="5" x2="12" y2="19" />
-          <line x1="5" y1="12" x2="19" y2="12" />
-        </svg>
-      </button>
-      <button id="chatMicBtn" type="button" class="chat-icon-btn" title="Speak your message"
-        aria-label="Speak your message" aria-pressed="false">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-          <line x1="12" y1="19" x2="12" y2="23" />
-          <line x1="8" y1="23" x2="16" y2="23" />
-        </svg>
-      </button>
-      <input id="chatSearchInput" type="text" class="chat-text-input chatgpt-input" placeholder="Message Viswik..."
-        autocomplete="off">
-      <button type="submit" class="chat-send-btn chatgpt-send" aria-label="Send message">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
-          stroke-linecap="round" stroke-linejoin="round">
-          <line x1="12" y1="19" x2="12" y2="5" />
-          <polyline points="5 12 12 5 19 12" />
-        </svg>
-      </button>
-    </form>
-  </section>
+  <!-- Floating WhatsApp Contact Button -->
+  <a href="https://wa.me/919905498038?text=Hello%20Team%2C%20could%20you%20please%20share%20more%20details%20of%20your%20software%20solutions%3F"
+    class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+    aria-label="Chat with Viswik on WhatsApp" title="Chat on WhatsApp">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M16.004 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.256.59 4.458 1.71 6.398L3.1 28.8l6.58-1.726a12.74 12.74 0 0 0 6.324 1.676h.005c7.07 0 12.8-5.73 12.8-12.8 0-3.42-1.332-6.636-3.752-9.056A12.72 12.72 0 0 0 16.004 3.2zm0 23.38h-.004a10.6 10.6 0 0 1-5.406-1.48l-.388-.23-3.904 1.024 1.042-3.806-.252-.4a10.58 10.58 0 0 1-1.622-5.638c0-5.854 4.762-10.616 10.62-10.616 2.836 0 5.502 1.104 7.506 3.11a10.55 10.55 0 0 1 3.106 7.51c-.002 5.856-4.764 10.536-10.698 10.536zm5.822-7.952c-.32-.16-1.888-.932-2.18-1.038-.292-.106-.504-.16-.716.16-.212.32-.822 1.038-1.008 1.25-.186.212-.372.24-.692.08-.32-.16-1.348-.496-2.568-1.584-.95-.846-1.59-1.892-1.776-2.212-.186-.32-.02-.492.14-.652.144-.144.32-.372.48-.558.16-.186.212-.32.32-.532.106-.212.054-.398-.026-.558-.08-.16-.716-1.728-.982-2.364-.258-.62-.52-.536-.716-.546l-.61-.01c-.212 0-.558.08-.85.398s-1.116 1.09-1.116 2.658 1.142 3.082 1.302 3.296c.16.212 2.248 3.434 5.448 4.814.762.328 1.356.524 1.82.672.764.242 1.46.208 2.01.126.614-.092 1.888-.772 2.154-1.516.266-.746.266-1.384.186-1.516-.08-.134-.292-.214-.612-.374z"/>
+    </svg>
+  </a>
 
   <footer class="site-footer">
     <div class="container">
@@ -214,7 +91,8 @@
         <div class="footer-col">
           <div class="footer-logo">VISWIK</div>
           <p class="footer-meta"><strong>Viswik Software &amp; Digital Solutions</strong></p>
-          <p class="footer-meta">Practical software, websites, mobile apps, ERP/CRM, and digital growth systems built to order.</p>
+          <p class="footer-meta">Practical software, websites, mobile apps, ERP/CRM, and digital growth systems built to
+            order.</p>
           <p class="footer-meta">
             <a href="tel:+919931822789">+91 99318 22789</a><br>
             <a href="tel:+919905498038">+91 99054 98038</a><br>

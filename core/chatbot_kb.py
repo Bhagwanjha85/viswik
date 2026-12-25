@@ -35,13 +35,12 @@ KB_ENTRIES = [
         ),
     },
     {
-        "keywords": ["price", "cost", "rate", "charge", "pricing", "2000", "1000", "inr", "rupees", "cheap", "budget", "hosting", "quote", "fee"],
+        "keywords": ["price", "cost", "rate", "charge", "pricing", "inr", "rupees", "budget", "hosting", "quote", "fee"],
         "answer": (
             "Viswik Pricing Details: "
-            "Basic custom websites and software start from INR 2,000 + hosting charges only. "
-            "Larger dynamic sites, mobile apps, ERP/CRM systems, SEO, social media campaigns, UI/UX design, or patent-ready R&D builds are quoted transparently upfront based on exact features, integrations, and timeline—with zero hidden fees. "
+            "Every project—whether a business website, mobile app, ERP/CRM system, SEO, social media campaign, UI/UX design, or custom software—is quoted transparently upfront based on exact features, integrations, and timeline with zero hidden fees. "
             "Third-party domain, hosting, SSL, or paid API charges are billed separately unless included in your proposal. "
-            "Call/WhatsApp +91 99318 22789 / +91 99054 98038 or email viswiksoftware@gmail.com for an exact quote."
+            "Call/WhatsApp +91 99318 22789 / +91 99054 98038 or email viswiksoftware@gmail.com for a custom quote."
         ),
     },
     {
@@ -130,7 +129,7 @@ KB_ENTRIES = [
         "keywords": ["hello", "hi", "hey", "namaste", "good morning", "good evening"],
         "answer": (
             "Hello! Welcome to Viswik. How can I help you today? "
-            "Ask me about our services, technologies, clients, sectors we serve, timelines, pricing (starting INR 2,000 + hosting), Terms & Conditions, Privacy Policy, Fee & Refund Policy, or Careers."
+            "Ask me about our services, technologies, clients, sectors we serve, timelines, pricing, Terms & Conditions, Privacy Policy, Fee & Refund Policy, or Careers."
         ),
     },
 ]
@@ -154,6 +153,6 @@ def get_chatbot_reply(query: str) -> str:
         return best_answer
 
     return (
-        "Thanks for asking! Viswik builds custom software and websites starting from INR 2,000 + hosting charges. "
+        "Thanks for asking! Viswik builds custom software, websites, apps, ERP/CRM, and digital solutions tailored to your goals. "
         "For your specific requirement, please click 'Contact' above, email viswiksoftware@gmail.com, or call/WhatsApp +91 99318 22789 / +91 99054 98038 anytime."
     )
