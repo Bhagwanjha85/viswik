@@ -19,12 +19,17 @@
 <body>
 
   <div class="top-strip">
-    <div class="top-strip-marquee">
-      <div class="top-strip-track">
-        <span class="top-strip-msg"><span class="top-blink-badge">LATEST</span> CUSTOM SOFTWARE, WEBSITES &amp; WEB
-          APPLICATIONS &mdash; CONTACT ANYTIME FOR STUDENTS, BUSINESSES &amp; PROFESSIONALS</span>
-        <span class="top-strip-msg"><span class="top-blink-badge">LATEST</span> CUSTOM SOFTWARE, WEBSITES &amp; WEB
-          APPLICATIONS &mdash; CONTACT ANYTIME FOR STUDENTS, BUSINESSES &amp; PROFESSIONALS</span>
+    <div class="container top-strip-inner">
+      <div class="top-strip-left">Custom Software, Websites &amp; Digital Solutions &nbsp;|&nbsp; 24/7 Support</div>
+      <div class="top-strip-right">
+        <a href="tel:+919931822789" class="top-strip-link">+91 99318 22789</a>
+        <a href="{% url 'contact' %}" class="top-strip-cta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+          Contact Us
+        </a>
       </div>
     </div>
   </div>
@@ -206,57 +211,59 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <div class="footer-heading">VISWIK</div>
-          <p class="card-text" style="color: #CBD5E1;">
-            Practical software, websites, and web applications built to order for students, businesses, and
-            professionals.
+        <div class="footer-col">
+          <div class="footer-logo">VISWIK</div>
+          <p class="footer-meta"><strong>Viswik Software &amp; Digital Solutions</strong></p>
+          <p class="footer-meta">Practical software, websites, mobile apps, ERP/CRM, and digital growth systems built to order.</p>
+          <p class="footer-meta">
+            <a href="tel:+919931822789">+91 99318 22789</a><br>
+            <a href="tel:+919905498038">+91 99054 98038</a><br>
+            viswiksoftware@gmail.com
           </p>
         </div>
 
-        <div>
-          <div class="footer-heading">Explore</div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Services</h3>
           <ul class="footer-links">
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="{% url 'services' %}">Services</a></li>
-            <li><a href="{% url 'portfolio' %}">Work &amp; Portfolio</a></li>
+            <li><a href="{% url 'services' %}">Web Development</a></li>
+            <li><a href="{% url 'services' %}">App Development</a></li>
+            <li><a href="{% url 'services' %}">ERP &amp; CRM Solutions</a></li>
+            <li><a href="{% url 'services' %}">SEO &amp; Social Media</a></li>
+            <li><a href="{% url 'services' %}">UI/UX &amp; Project Mgmt</a></li>
           </ul>
         </div>
 
-        <div>
-          <div class="footer-heading">Work</div>
+        <div class="footer-col">
+          <h3 class="footer-heading">Quick Links</h3>
           <ul class="footer-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About Us</a></li>
+            <li><a href="{% url 'portfolio' %}">Portfolio</a></li>
             <li><a href="{% url 'careers' %}">Careers</a></li>
             <li><a href="{% url 'terms' %}">Terms &amp; Conditions</a></li>
             <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
           </ul>
         </div>
 
-        <div>
-          <div class="footer-heading">Connect</div>
-          <ul class="footer-links">
-            <li><a href="{% url 'contact' %}">Contact Us</a></li>
-            <li>Email: viswiksoftware@gmail.com</li>
-            <li>Phone: <a href="tel:+919931822789">+91 99318 22789</a> &bull; <a href="tel:+919905498038">+91 99054
-                98038</a></li>
-            <li>Availability: Contact Anytime</li>
-            <li>
-              <a href="https://www.linkedin.com/company/viswik/home/" target="_blank" rel="noopener noreferrer"
-                aria-label="Viswik LinkedIn" title="Viswik on LinkedIn"
-                style="display: inline-flex; align-items: center;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                </svg>
-              </a>
-            </li>
-          </ul>
+        <div class="footer-col">
+          <a href="{% url 'contact' %}" class="footer-contact-btn">Contact Us</a>
+          <p class="footer-meta"><strong>Support Hours:</strong> Mon &ndash; Sat, 9:00 AM &ndash; 8:00 PM IST</p>
+          <p class="footer-meta"><strong>Availability:</strong> Remote worldwide &amp; direct one-on-one support</p>
+          <p class="footer-meta">
+            <a href="https://www.linkedin.com/company/viswik/home/" target="_blank" rel="noopener noreferrer"
+              aria-label="Viswik LinkedIn" title="Viswik on LinkedIn"
+              style="display: inline-flex; align-items: center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          </p>
           <div class="footer-qr-wrap">
             <div class="footer-qr-label">Scan to Enquire</div>
             <div class="qr-box-shell qr-box-sm js-dynamic-qr" data-size="136">
               <img class="qr-img"
-                src="https://api.qrserver.com/v1/create-qr-code/?size=136x136&amp;ecc=H&amp;color=0B1730&amp;bgcolor=FFFFFF&amp;data=https%3A%2F%2Fviswik.onrender.com%2Fcontact%2F"
+                src="https://api.qrserver.com/v1/create-qr-code/?size=136x136&amp;ecc=H&amp;color=2F2F2F&amp;bgcolor=FFFFFF&amp;data=https%3A%2F%2Fviswik.onrender.com%2Fcontact%2F"
                 alt="Scan QR Code to open Viswik Enquiry Form" width="136" height="136">
               <div class="qr-center-logo qr-center-logo-sm">
                 <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik Logo" width="28" height="28">

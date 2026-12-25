@@ -983,4 +983,18 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     }
   }
+
+  // 16. Services Horizontal Carousel Arrows
+  var funcTrack = document.getElementById("funcTrack");
+  var funcPrev = document.getElementById("funcPrev");
+  var funcNext = document.getElementById("funcNext");
+  if (funcTrack && funcPrev && funcNext) {
+    function scrollFuncTrack(dir) {
+      var card = funcTrack.querySelector(".func-card");
+      var step = card ? card.offsetWidth + 24 : 360;
+      funcTrack.scrollBy({ left: dir * step, behavior: "smooth" });
+    }
+    funcPrev.addEventListener("click", function () { scrollFuncTrack(-1); });
+    funcNext.addEventListener("click", function () { scrollFuncTrack(1); });
+  }
 });

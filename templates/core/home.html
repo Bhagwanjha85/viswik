@@ -1,158 +1,175 @@
 {% extends "base.html" %}
 {% load static format_text %}
 
-{% block title %}Home | Viswik — Software Starting from INR 2,000 + Hosting{% endblock %}
+{% block title %}Viswik — Custom Software, Web &amp; Digital Solutions{% endblock %}
 
 {% block content %}
-<section class="hero-ref">
-  <div class="container hero-ref-grid">
-    <div>
-      <h1 class="hero-ref-title">Custom Software, Websites &amp; Web Applications</h1>
-      <p class="hero-ref-underline">
-        Software starting from INR 2,000 + Hosting charges only &mdash; Contact anytime
-      </p>
-
-      <p class="hero-ref-lead">What We Deliver:</p>
-      <ul class="hero-arrow-list">
-        <li>Business Idea &amp; Technical Suggestion (Planning to Execution)</li>
-        <li>Custom Websites, Web Portals &amp; Scalable Software</li>
-        <li>Education, Business, Healthcare, E-Commerce &amp; IT Applications</li>
-        <li>Patent-Ready R&amp;D Prototypes &amp; IP-Safe Documentation</li>
-        <li>Ongoing Maintenance, Updates &amp; Technical Support</li>
-      </ul>
-
-      <div class="btn-group">
-        <a href="{% url 'services' %}" class="btn btn-primary">Explore Services</a>
-        <a href="{% url 'portfolio' %}" class="btn btn-outline">View Portfolio</a>
-      </div>
+<!-- Hero (Addvantic Reference Corporate Style) -->
+<section class="hero-industrial">
+  <img src="{% static 'images/service-web-dev.jpg' %}" alt="Modern software engineering and digital solutions" class="hero-industrial-img">
+  <div class="hero-industrial-scrim" aria-hidden="true"></div>
+  <div class="container hero-industrial-content">
+    <h1 class="hero-industrial-title">Custom Software &amp; Digital Solutions<br>that deliver value.</h1>
+    <div class="hero-industrial-actions">
+      <a href="{% url 'services' %}" class="btn btn-primary">Explore Services</a>
+      <button type="button" class="btn btn-outline js-open-meeting">Schedule a Meeting</button>
     </div>
-
-    <aside class="hero-lead-card">
-      <div class="hero-card-heading">
-        Get Started with Viswik<br>
-        <strong>Send Your Requirement</strong>
-      </div>
-
-      <div class="enquiry-flat-alert js-enquiry-alert" role="status" aria-live="polite" hidden></div>
-
-      <form class="js-enquiry-form" action="{% url 'enquiry_api' %}" method="POST" novalidate>
-        {% csrf_token %}
-
-        <div class="hero-form-group">
-          <input type="text" name="name" class="hero-form-input" placeholder="Full Name *" required>
-        </div>
-        <div class="hero-form-group">
-          <input type="email" name="email" class="hero-form-input" placeholder="Email Address *" required>
-        </div>
-        <div class="hero-form-group">
-          <input type="tel" name="mobile" class="hero-form-input" placeholder="Mobile Number *" required>
-        </div>
-        <div class="hero-form-group">
-          <select name="requirement" class="hero-form-input" required>
-            <option value="" disabled selected>Select your requirement *</option>
-            <option value="Website Development">Website Development</option>
-            <option value="App Development">App Development</option>
-            <option value="Web Designing">Web Designing</option>
-            <option value="SEO">SEO</option>
-            <option value="Hardware/Robotics/IOT System">Hardware/Robotics/IOT System</option>
-            <option value="Both hardware and software combined">Both hardware and software combined</option>
-          </select>
-        </div>
-        <div class="hero-form-group">
-          <textarea name="message" class="hero-form-input js-enquiry-message" rows="3" placeholder="Your Message (Max 150 words)..."></textarea>
-          <div class="js-word-counter" style="font-size: 0.74rem; color: #CBD5E1; text-align: right; margin-top: 3px;">0 / 150 words</div>
-        </div>
-
-        <button type="submit" class="hero-submit-btn js-enquiry-submit">Submit Enquiry</button>
-        <button type="button" class="hero-meet-btn js-open-meeting">Schedule a Meeting</button>
-      </form>
-    </aside>
   </div>
 </section>
 
-<!-- Our Services Overview (Full details on Services page) -->
+<!-- About Us (Split with 3 Red Stats + Rounded Team Photo) -->
+<section class="section section-white">
+  <div class="container about-split">
+    <div>
+      <h2 class="section-title">About Us</h2>
+      <span class="red-bar" aria-hidden="true"></span>
+      <p class="about-copy">
+        Viswik builds <strong>custom software, responsive websites, mobile apps, and ERP/CRM systems</strong> shaped around real business workflows.
+      </p>
+      <p class="about-copy">
+        We partner with startups, SMEs, institutions, NGOs, and growing teams to turn complex ideas into <strong>fast, reliable, and scalable digital products</strong>.
+      </p>
+      <div class="about-stats">
+        <div class="about-stat">
+          <div class="about-stat-num">50+</div>
+          <div class="about-stat-label">Projects Delivered</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">12+</div>
+          <div class="about-stat-label">Sectors Served</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">24/7</div>
+          <div class="about-stat-label">Dedicated Support</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-photo-wrap">
+      <img src="{% static 'images/why-choose-viswik.svg' %}" alt="Viswik software engineering and digital solutions" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- Capabilities / Services Horizontal Carousel -->
 <section class="section section-offwhite">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title"><span class="hl-accent">Our Services</span></h2>
-      <p class="section-subtitle">Complete IT solutions built for growth—click any service to explore full details on our Services page.</p>
+      <h2 class="section-title">Our Services</h2>
+      <span class="red-bar" aria-hidden="true"></span>
     </div>
 
-    <div class="grid-3">
-      <a href="{% url 'services' %}" class="card home-service-card home-service-img-card">
-        <div class="home-service-img-wrap">
+    <div class="func-wrap">
+      <button id="funcPrev" type="button" class="func-arrow" aria-label="Previous services">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+
+      <div id="funcTrack" class="func-track">
+        <a href="{% url 'services' %}" class="func-card">
           <img src="{% static 'images/service-web-dev.jpg' %}" alt="Web Development" loading="lazy">
-        </div>
-        <div class="home-service-body">
-          <h3 class="card-title">Web Development</h3>
-          <p class="card-text">Responsive, SEO-ready websites built for smooth experiences and lasting online growth.</p>
-          <span class="home-svc-link">View Details &rarr;</span>
-        </div>
-      </a>
-
-      <a href="{% url 'services' %}" class="card home-service-card home-service-img-card">
-        <div class="home-service-img-wrap">
+          <div class="func-card-overlay">
+            <h3 class="func-card-title">Web Development</h3>
+            <span class="func-card-bar" aria-hidden="true"></span>
+          </div>
+        </a>
+        <a href="{% url 'services' %}" class="func-card">
           <img src="{% static 'images/service-app-dev.jpg' %}" alt="App Development" loading="lazy">
-        </div>
-        <div class="home-service-body">
-          <h3 class="card-title">App Development</h3>
-          <p class="card-text">Fast, secure, and engaging custom mobile apps designed to attract and retain users.</p>
-          <span class="home-svc-link">View Details &rarr;</span>
-        </div>
-      </a>
-
-      <a href="{% url 'services' %}" class="card home-service-card home-service-img-card">
-        <div class="home-service-img-wrap">
+          <div class="func-card-overlay">
+            <h3 class="func-card-title">App Development</h3>
+            <span class="func-card-bar" aria-hidden="true"></span>
+          </div>
+        </a>
+        <a href="{% url 'services' %}" class="func-card">
           <img src="{% static 'images/service-erp.jpg' %}" alt="ERP Solutions" loading="lazy">
-        </div>
-        <div class="home-service-body">
-          <h3 class="card-title">ERP Solutions</h3>
-          <p class="card-text">Smart ERP systems that simplify workflows, boost efficiency, and give real-time insights.</p>
-          <span class="home-svc-link">View Details &rarr;</span>
-        </div>
-      </a>
-
-      <a href="{% url 'services' %}" class="card home-service-card home-service-img-card">
-        <div class="home-service-img-wrap">
+          <div class="func-card-overlay">
+            <h3 class="func-card-title">ERP Solutions</h3>
+            <span class="func-card-bar" aria-hidden="true"></span>
+          </div>
+        </a>
+        <a href="{% url 'services' %}" class="func-card">
           <img src="{% static 'images/service-crm.jpg' %}" alt="CRM Solutions" loading="lazy">
-        </div>
-        <div class="home-service-body">
-          <h3 class="card-title">CRM Solutions</h3>
-          <p class="card-text">Manage customers, automate sales follow-ups, and build stronger relationships easily.</p>
-          <span class="home-svc-link">View Details &rarr;</span>
-        </div>
-      </a>
-
-      <a href="{% url 'services' %}" class="card home-service-card home-service-img-card">
-        <div class="home-service-img-wrap">
-          <img src="{% static 'images/service-seo.jpg' %}" alt="SEO" loading="lazy">
-        </div>
-        <div class="home-service-body">
-          <h3 class="card-title">SEO</h3>
-          <p class="card-text">Proven strategies to rank higher on Google, grow organic traffic, and boost visibility.</p>
-          <span class="home-svc-link">View Details &rarr;</span>
-        </div>
-      </a>
-
-      <a href="{% url 'services' %}" class="card home-service-card home-service-img-card">
-        <div class="home-service-img-wrap">
+          <div class="func-card-overlay">
+            <h3 class="func-card-title">CRM Solutions</h3>
+            <span class="func-card-bar" aria-hidden="true"></span>
+          </div>
+        </a>
+        <a href="{% url 'services' %}" class="func-card">
+          <img src="{% static 'images/service-seo.jpg' %}" alt="SEO &amp; Search Growth" loading="lazy">
+          <div class="func-card-overlay">
+            <h3 class="func-card-title">SEO &amp; Growth</h3>
+            <span class="func-card-bar" aria-hidden="true"></span>
+          </div>
+        </a>
+        <a href="{% url 'services' %}" class="func-card">
           <img src="{% static 'images/service-social-media.jpg' %}" alt="Social Media Marketing" loading="lazy">
-        </div>
-        <div class="home-service-body">
-          <h3 class="card-title">Social Media Marketing</h3>
-          <p class="card-text">Engaging campaigns that grow your brand voice, reach the right audience, and drive leads.</p>
-          <span class="home-svc-link">View Details &rarr;</span>
-        </div>
-      </a>
-    </div>
+          <div class="func-card-overlay">
+            <h3 class="func-card-title">Social Media</h3>
+            <span class="func-card-bar" aria-hidden="true"></span>
+          </div>
+        </a>
+      </div>
 
-    <div class="mt-24" style="text-align: center;">
-      <a href="{% url 'services' %}" class="btn btn-primary">Explore All Services &amp; Technologies</a>
+      <button id="funcNext" type="button" class="func-arrow" aria-label="Next services">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     </div>
   </div>
 </section>
 
-<!-- Why Choose Viswik? (Reference horizontal blue-tinted band) -->
+<!-- Latest @ Viswik (Asymmetric Editorial Grid) -->
+<section class="section section-white">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Latest @ Viswik</h2>
+      <span class="red-bar" aria-hidden="true"></span>
+    </div>
+
+    <div class="latest-grid">
+      <a href="{% url 'portfolio' %}" class="latest-feature">
+        <img src="{% static 'images/service-erp.jpg' %}" alt="Integrated Business ERP &amp; Operations Dashboard" loading="lazy">
+        <div class="latest-feature-overlay">
+          <span class="latest-cat" style="color: #FFFFFF; border-color: #E52822;">Featured Build</span>
+          <h3 class="latest-feature-title">Integrated ERP &amp; Real-Time Operations Dashboard</h3>
+        </div>
+      </a>
+
+      <div class="latest-subgrid">
+        <a href="{% url 'portfolio' %}" class="latest-card">
+          <div class="latest-card-img">
+            <img src="{% static 'images/service-web-dev.jpg' %}" alt="SEO-Ready Business Web Platforms" loading="lazy">
+          </div>
+          <span class="latest-cat">Web</span>
+          <h3 class="latest-title">SEO-Ready Business Web Platforms</h3>
+        </a>
+
+        <a href="{% url 'services' %}" class="latest-card">
+          <div class="latest-card-img">
+            <img src="{% static 'images/service-app-dev.jpg' %}" alt="Custom Mobile Applications" loading="lazy">
+          </div>
+          <span class="latest-cat">Product</span>
+          <h3 class="latest-title">Fast Android &amp; Cross-Platform Apps</h3>
+        </a>
+
+        <a href="{% url 'portfolio' %}" class="latest-card">
+          <div class="latest-card-img">
+            <img src="{% static 'images/service-crm.jpg' %}" alt="Customer CRM &amp; Sales Automation" loading="lazy">
+          </div>
+          <span class="latest-cat">Case Study</span>
+          <h3 class="latest-title">Smart CRM &amp; Lead Automation Systems</h3>
+        </a>
+
+        <a href="{% url 'services' %}" class="latest-card">
+          <div class="latest-card-img">
+            <img src="{% static 'images/service-seo.jpg' %}" alt="SEO &amp; Organic Growth Campaigns" loading="lazy">
+          </div>
+          <span class="latest-cat">Growth</span>
+          <h3 class="latest-title">Proven SEO &amp; Digital Visibility</h3>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Viswik? (Clean Horizontal Reference Band) -->
 <section class="why-ref-band" aria-labelledby="whyChooseHeading">
   <div class="container">
     <div class="why-ref-layout">
@@ -166,7 +183,7 @@
       <div class="why-ref-items">
         <div class="why-ref-item">
           <div class="why-ref-icon" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 12l7-7"/><path d="M16 5h3v3"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/><path d="M12 12l7-7"/><path d="M16 5h3v3"/></svg>
           </div>
           <h3 class="why-ref-item-title">Demand-Driven Development</h3>
           <p class="why-ref-item-text">Solutions built around your real needs.</p>
@@ -174,93 +191,78 @@
 
         <div class="why-ref-item">
           <div class="why-ref-icon" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/></svg>
           </div>
           <h3 class="why-ref-item-title">End-to-End Support</h3>
-          <p class="why-ref-item-text">From idea to deployment and beyond.</p>
+          <p class="why-ref-item-text">From idea to deployment and maintenance.</p>
         </div>
 
         <div class="why-ref-item">
           <div class="why-ref-icon" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <h3 class="why-ref-item-title">Experienced Team</h3>
-          <p class="why-ref-item-text">A skilled team of developers, designers and engineers.</p>
+          <p class="why-ref-item-text">Skilled developers, designers and engineers.</p>
         </div>
 
         <div class="why-ref-item">
           <div class="why-ref-icon" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
           </div>
           <h3 class="why-ref-item-title">Reliable &amp; Scalable</h3>
-          <p class="why-ref-item-text">Secure, maintainable and future-ready solutions.</p>
+          <p class="why-ref-item-text">Secure, maintainable and future-ready systems.</p>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Clients & Sectors We Work With -->
-<section class="section sectors-grid-band">
+<!-- Talk To Our Software Experts (Minimal Underline Form) -->
+<section class="contact-expert-band">
   <div class="container">
-    <div class="section-header">
-      <h2 class="section-title"><span class="hl-accent">Clients &amp; Sectors We Work With</span></h2>
-      <p class="section-subtitle">Serving organizations, teams, and individuals across diverse industries.</p>
-    </div>
-    <div class="clients-logo-grid sectors-box-grid">
-      <div class="client-logo-item sector-box">
-        <span>Education Institutes</span>
-        <svg class="sector-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-      </div>
-      <div class="client-logo-item sector-box">
-        <span>Startups &amp; SMEs</span>
-        <svg class="sector-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-      </div>
-      <div class="client-logo-item sector-box">
-        <span>Healthcare Clinics</span>
-        <svg class="sector-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-      </div>
-      <div class="client-logo-item sector-box">
-        <span>E-Commerce Brands</span>
-        <svg class="sector-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-      </div>
-      <div class="client-logo-item sector-box">
-        <span>Manufacturing Units</span>
-        <svg class="sector-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 20h20"/><path d="M5 20V8l5 4V8l5 4V4h4v16"/></svg>
-      </div>
-      <div class="client-logo-item sector-box">
-        <span>Telecom &amp; IT Firms</span>
-        <svg class="sector-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-      </div>
-      <div class="client-logo-item sector-box">
-        <span>Government &amp; Semi-Gov</span>
-        <svg class="sector-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
-      </div>
-      <div class="client-logo-item sector-box">
-        <span>Robotics &amp; Research Labs</span>
-        <svg class="sector-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      </div>
-      <div class="client-logo-item sector-box">
-        <span>NGOs &amp; Non-Profits</span>
-        <svg class="sector-bg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      </div>
-    </div>
-  </div>
-</section>
+    <div class="contact-expert-inner">
+      <h2 class="section-title">Talk To Our<br>Software Experts</h2>
+      <span class="red-bar" aria-hidden="true"></span>
 
-<!-- Our Happy Clients Say (Below Clients & Sectors) -->
-{% include "core/_testimonials.html" %}
+      <div class="enquiry-flat-alert js-enquiry-alert" role="status" aria-live="polite" hidden></div>
 
-<!-- Sharp Black & White Statement & Meeting Scheduler Section (Last) -->
-<section class="home-black-band">
-  <div class="container">
-    <h2 class="home-black-title">Clear Ideas. Real Software. Zero Confusion.</h2>
-    <p class="home-black-text">
-      From initial business suggestion to launch and long-term maintenance, Viswik builds fast, secure web platforms tailored strictly to your goal, with direct one-on-one support Monday through Saturday from 9:00 AM to 8:00 PM.
-    </p>
-    <div class="home-black-actions">
-      <button type="button" class="home-black-cta js-open-meeting">Book a Meeting</button>
-      <a href="{% url 'contact' %}" class="home-black-link">Send an Enquiry &rarr;</a>
+      <form class="js-enquiry-form" action="{% url 'enquiry_api' %}" method="POST" novalidate>
+        {% csrf_token %}
+        <div class="under-field">
+          <select name="requirement" class="under-input" required>
+            <option value="" disabled selected>Enquiry Reason *</option>
+            <option value="Website Development">Website Development</option>
+            <option value="App Development">App Development</option>
+            <option value="ERP / CRM Solutions">ERP / CRM Solutions</option>
+            <option value="UI/UX Design">UI/UX Design</option>
+            <option value="SEO &amp; Social Media">SEO &amp; Social Media</option>
+            <option value="Project Management">Project Management</option>
+            <option value="Custom Software">Custom Software</option>
+          </select>
+        </div>
+        <div class="under-form-grid">
+          <div class="under-field">
+            <input type="text" name="name" class="under-input" placeholder="Full Name *" required>
+          </div>
+          <div class="under-field">
+            <input type="email" name="email" class="under-input" placeholder="Email Address *" required>
+          </div>
+        </div>
+        <div class="under-field">
+          <input type="tel" name="mobile" class="under-input" placeholder="Mobile Number *" required>
+        </div>
+        <div class="under-field">
+          <input type="text" name="message" class="under-input js-enquiry-message" placeholder="Brief project note (optional)">
+        </div>
+        <label class="under-check">
+          <input type="checkbox" required checked>
+          <span>I agree to the <a href="{% url 'privacy' %}" style="text-decoration: underline;">Privacy Policy</a> and <a href="{% url 'terms' %}" style="text-decoration: underline;">Terms of Use</a>.</span>
+        </label>
+        <div>
+          <button type="submit" class="submit-pill js-enquiry-submit">Submit &raquo;</button>
+          <button type="button" class="submit-pill submit-pill-ghost js-open-meeting">Book Meeting</button>
+        </div>
+      </form>
     </div>
   </div>
 </section>
