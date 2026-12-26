@@ -930,7 +930,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // 15. Smooth Scroll-Reveal Animations Across All Pages
   var revealTargets = document.querySelectorAll(
-    "main .section-header, main .card, main .card-soft, main .card-sand, main .editorial-grid > div, main .client-logo-item, main .policy-callout, main .faq-item, main .zigzag-step, main .why-point, main .why-visual-wrap, main .why-ref-item, main .proc-flow-step, main .tech-marquee-wrap, main .home-black-band .container, main .page-banner .container"
+    "main .section-header, main .card, main .card-soft, main .card-sand, main .editorial-grid > div, main .client-logo-item, main .policy-callout, main .faq-item, main .zigzag-step, main .why-point, main .why-visual-wrap, main .proc-flow-step, main .tech-marquee-wrap, main .home-black-band .container, main .page-banner .container"
   );
 
   if (revealTargets.length > 0) {
@@ -947,7 +947,7 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       if (el.parentElement) {
         var siblings = Array.prototype.slice.call(el.parentElement.children).filter(function (c) {
-          return c.matches && c.matches(".card, .card-soft, .card-sand, .client-logo-item, .faq-item, .zigzag-step, .why-point, .why-ref-item, .proc-flow-step");
+          return c.matches && c.matches(".card, .card-soft, .card-sand, .client-logo-item, .faq-item, .zigzag-step, .why-point, .proc-flow-step");
         });
         var idx = siblings.indexOf(el);
         if (idx > 0) {

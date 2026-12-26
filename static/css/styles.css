@@ -8,7 +8,7 @@
   --primary-hover: #C81E1A;
   --secondary: #2F2F2F;
   --accent: #E52822;
-  --accent-soft: #FDECEA;
+  --accent-soft: #F5F5F5;
   --bg-offwhite: #F5F5F5;
   --card-bg: #FFFFFF;
   --text-main: #333333;
@@ -3510,8 +3510,8 @@ textarea.career-bw-input {
 }
 
 .service-icon-badge {
-  background: var(--accent-soft);
-  border-color: #F8C6C4;
+  background: #F5F5F5;
+  border-color: #E2E2E2;
   color: var(--primary);
 }
 
@@ -3549,27 +3549,35 @@ textarea.career-bw-input {
 .why-ref-item {
   border-color: #E2E2E2;
   border-radius: 12px;
+  transform: none !important;
+  transition: none !important;
 }
 
 .why-ref-item::before {
-  background: var(--primary);
+  display: none !important;
+  content: none !important;
 }
 
 .why-ref-item:hover {
-  border-color: var(--primary);
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+  border-color: #E2E2E2;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+  transform: none !important;
 }
 
 .why-ref-icon {
-  background: var(--accent-soft);
-  border-color: #F8C6C4;
+  background: #F5F5F5;
+  border-color: #E2E2E2;
   color: var(--primary);
+  transition: none !important;
+  transform: none !important;
 }
 
 .why-ref-item:hover .why-ref-icon {
-  background: var(--primary);
-  color: #FFFFFF;
-  box-shadow: 0 8px 18px rgba(229, 40, 34, 0.28);
+  background: #F5F5F5;
+  border-color: #E2E2E2;
+  color: var(--primary);
+  transform: none !important;
+  box-shadow: none !important;
 }
 
 .proc-flow-section {
@@ -3579,10 +3587,10 @@ textarea.career-bw-input {
 }
 
 .proc-flow-circle {
-  background: var(--accent-soft);
-  border-color: #F8C6C4;
+  background: #FFFFFF;
+  border-color: #E2E2E2;
   color: var(--primary);
-  box-shadow: 0 6px 16px rgba(229, 40, 34, 0.12);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .proc-flow-step:hover .proc-flow-circle {
