@@ -4196,17 +4196,33 @@ textarea.career-bw-input {
   }
 }
 
-.about-photo-motion {
-  animation: aboutPhotoDrift 18s ease-in-out infinite alternate;
+.about-cam-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 16 / 10;
+  background: #1E1E1E;
+}
+
+.about-cam-pan {
+  width: 126%;
+  height: 112%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  animation: realCamPan 16s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-@keyframes aboutPhotoDrift {
+@keyframes realCamPan {
   0% {
-    transform: scale(1) translate3d(0, 0, 0);
+    transform: translate3d(0%, -2%, 0) scale(1.0);
+  }
+  50% {
+    transform: translate3d(-10%, -5%, 0) scale(1.05);
   }
   100% {
-    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+    transform: translate3d(-20%, -1%, 0) scale(1.02);
   }
 }
 
