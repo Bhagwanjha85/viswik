@@ -3892,6 +3892,38 @@ textarea.career-bw-input {
   background: var(--primary);
   margin-top: 10px;
 }
+.func-card-overlay {
+  transition: background 0.3s ease;
+}
+.func-card:hover .func-card-overlay,
+.func-card:focus-visible .func-card-overlay {
+  background: linear-gradient(180deg, rgba(15, 15, 15, 0.86) 0%, rgba(15, 15, 15, 0.72) 60%, rgba(15, 15, 15, 0.9) 100%);
+}
+.func-card-desc {
+  margin: 14px 0 0;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: #F1F5F9;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+.func-card-cta {
+  margin-top: auto;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.28s ease 0.05s, transform 0.28s ease 0.05s;
+}
+.func-card:hover .func-card-desc,
+.func-card:hover .func-card-cta,
+.func-card:focus-visible .func-card-desc,
+.func-card:focus-visible .func-card-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
 .func-arrow {
   flex: 0 0 auto;
   width: 44px;
