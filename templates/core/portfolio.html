@@ -9,7 +9,7 @@
     <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / Products</div>
     <h1 class="page-banner-title">Products &amp; Sample Builds</h1>
     <p class="page-banner-desc">
-      Click any product card below to view full details, features, and previews.
+      Explore our software, web, mobile, and connected system builds across industries. Click any product's details button to open the full overview.
     </p>
   </div>
 </section>
@@ -17,8 +17,8 @@
 <section class="section section-white">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title"><span class="hl-accent">Browse Products</span></h2>
-      <p class="section-subtitle">Select a category below and click any product box to view its details.</p>
+      <h2 class="section-title"><span class="hl-accent">Our Products</span></h2>
+      <p class="section-subtitle">Browse by category below and switch images with the left and right arrows.</p>
     </div>
 
     <div class="filter-bar" role="group" aria-label="Product Category Filter">
@@ -29,52 +29,62 @@
       <button class="filter-btn {% if selected_category == 'both' %}active{% endif %}" type="button" data-filter="both">COMBINED SYSTEM</button>
     </div>
 
-    <div class="grid-3">
+    <div class="prod-showcase-list">
       {% for item in portfolio_items %}
-      <article class="card portfolio-item prod-static-card" data-category="{% if item.category == 'both' %}both hardware software application{% else %}{{ item.category }}{% endif %}">
-        <div>
-          <span class="seq-num">{{ item.sequence_label }}</span>
-          <h3 class="card-title">{{ item.title }}</h3>
-          <div class="tag-row" style="margin-top: 6px; margin-bottom: 12px;">
-            <span class="tag tag-primary">
-              {% if item.category == 'application' %}Application{% elif item.category == 'hardware' %}Hardware &amp; Robotics{% elif item.category == 'both' %}Combined System{% else %}Website / Web App{% endif %}
+      <article class="portfolio-item prod-showcase-row {% if forloop.counter|divisibleby:2 %}is-reverse{% endif %}" data-category="{% if item.category == 'both' %}both hardware software application{% else %}{{ item.category }}{% endif %}">
+        <div class="prod-showcase-media">
+          {% if item.media_items %}
+            <div class="media-slider prod-slider">
+              {% for m in item.media_items %}
+                <div class="media-slide {% if forloop.first %}active{% endif %}">
+                  {% if m.media_type == 'video' %}
+                    <video class="prod-showcase-img" autoplay muted loop playsinline controls><source src="{{ m.url }}" type="video/mp4"></video>
+                  {% else %}
+                    <img src="{{ m.url }}" alt="{{ item.title }}" loading="lazy" class="prod-showcase-img js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.summary }}" style="cursor: zoom-in;">
+                  {% endif %}
+                </div>
+              {% endfor %}
+              {% if item.media_items|length > 1 %}
+                <button type="button" class="media-arrow media-arrow-prev" aria-label="Previous image">&lsaquo;</button>
+                <button type="button" class="media-arrow media-arrow-next" aria-label="Next image">&rsaquo;</button>
+              {% endif %}
+            </div>
+          {% elif item.category == 'hardware' %}
+            <img src="{% static 'images/project-hardware.svg' %}" alt="{{ item.title }}" class="prod-showcase-img" loading="lazy">
+          {% elif item.category == 'both' %}
+            <img src="{% static 'images/project-app.svg' %}" alt="{{ item.title }}" class="prod-showcase-img" loading="lazy">
+          {% else %}
+            <img src="{% static 'images/project-web.svg' %}" alt="{{ item.title }}" class="prod-showcase-img" loading="lazy">
+          {% endif %}
+        </div>
+
+        <div class="prod-showcase-body">
+          <div class="prod-showcase-eyebrow">
+            <span class="prod-showcase-cat">
+              {% if item.category == 'application' %}APPLICATION{% elif item.category == 'hardware' %}HARDWARE &amp; ROBOTICS{% elif item.category == 'both' %}COMBINED SYSTEM{% else %}WEBSITE / WEB APP{% endif %}
             </span>
-            <span class="tag tag-accent">{{ item.sector_tag }}</span>
+            {% if item.sector_tag %}<span class="prod-showcase-dot">&bull;</span><span class="prod-showcase-sector">{{ item.sector_tag }}</span>{% endif %}
+          </div>
+          <h3 class="prod-showcase-title">{{ item.title }}</h3>
+          <p class="prod-showcase-excerpt">{{ item.summary|striptags|truncatewords:38 }}</p>
+
+          <div class="prod-showcase-actions">
+            <button type="button" class="btn btn-primary js-open-product-modal">View Details &rarr;</button>
           </div>
 
-          <div class="prod-hover-preview">
-            <p class="card-text" style="margin: 0;">{{ item.summary|striptags|truncatewords:22 }}</p>
-          </div>
-
-          <button type="button" class="btn btn-outline btn-sm js-prod-toggle" aria-expanded="false">View Full Details</button>
-
-          <div class="prod-details-panel" hidden>
+          <div class="js-prod-full-html" hidden>{{ item.summary|simple_format }}</div>
+          <div class="js-prod-media-data" hidden>
             {% if item.media_items %}
-              <div class="media-slider mt-16">
-                {% for m in item.media_items %}
-                  <div class="media-slide {% if forloop.first %}active{% endif %}">
-                    {% if m.media_type == 'video' %}
-                      <video class="project-thumb" autoplay muted loop playsinline controls><source src="{{ m.url }}" type="video/mp4"></video>
-                    {% else %}
-                      <img src="{{ m.url }}" alt="{{ item.title }}" loading="lazy" class="project-thumb js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.summary }}" style="cursor: zoom-in;">
-                      <button type="button" class="zoom-toggle-btn js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.summary }}">View Full</button>
-                    {% endif %}
-                  </div>
-                {% endfor %}
-                {% if item.media_items|length > 1 %}
-                  <button type="button" class="media-arrow media-arrow-prev" aria-label="Previous media">&lsaquo;</button>
-                  <button type="button" class="media-arrow media-arrow-next" aria-label="Next media">&rsaquo;</button>
-                {% endif %}
-              </div>
+              {% for m in item.media_items %}
+                <span data-type="{{ m.media_type }}" data-url="{{ m.url }}"></span>
+              {% endfor %}
             {% elif item.category == 'hardware' %}
-              <img src="{% static 'images/project-hardware.svg' %}" alt="{{ item.title }}" class="project-thumb mt-16">
+              <span data-type="image" data-url="{% static 'images/project-hardware.svg' %}"></span>
             {% elif item.category == 'both' %}
-              <img src="{% static 'images/project-app.svg' %}" alt="{{ item.title }}" class="project-thumb mt-16">
+              <span data-type="image" data-url="{% static 'images/project-app.svg' %}"></span>
             {% else %}
-              <img src="{% static 'images/project-web.svg' %}" alt="{{ item.title }}" class="project-thumb mt-16">
+              <span data-type="image" data-url="{% static 'images/project-web.svg' %}"></span>
             {% endif %}
-
-            <div class="card-text mt-16">{{ item.summary|simple_format }}</div>
           </div>
         </div>
       </article>
@@ -82,6 +92,28 @@
     </div>
   </div>
 </section>
+
+<!-- Floating Product Details Modal -->
+<div id="productDetailModal" class="prod-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle" hidden>
+  <div class="prod-modal-card">
+    <button id="prodModalClose" type="button" class="prod-modal-close" aria-label="Close product details">&times;</button>
+    <div class="prod-modal-media-wrap">
+      <button id="prodModalPrev" type="button" class="prod-modal-arrow prod-modal-prev" aria-label="Previous image" hidden>&lsaquo;</button>
+      <div id="prodModalMediaSlot" class="prod-modal-media-slot"></div>
+      <button id="prodModalNext" type="button" class="prod-modal-arrow prod-modal-next" aria-label="Next image" hidden>&rsaquo;</button>
+      <div id="prodModalCounter" class="prod-modal-counter" hidden></div>
+    </div>
+    <div class="prod-modal-body">
+      <div id="prodModalMeta" class="prod-showcase-eyebrow"></div>
+      <h2 id="prodModalTitle" class="prod-modal-title"></h2>
+      <div id="prodModalDesc" class="prod-modal-desc"></div>
+      <div class="prod-modal-footer">
+        <a href="{% url 'contact' %}" class="btn btn-primary">Discuss a Similar Project</a>
+        <button id="prodModalDone" type="button" class="btn btn-outline">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <section class="home-black-band">
   <div class="container">
@@ -98,17 +130,105 @@
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".js-prod-toggle").forEach(function (btn) {
+  var modal = document.getElementById("productDetailModal");
+  var closeBtn = document.getElementById("prodModalClose");
+  var doneBtn = document.getElementById("prodModalDone");
+  var titleEl = document.getElementById("prodModalTitle");
+  var metaEl = document.getElementById("prodModalMeta");
+  var descEl = document.getElementById("prodModalDesc");
+  var slotEl = document.getElementById("prodModalMediaSlot");
+  var prevBtn = document.getElementById("prodModalPrev");
+  var nextBtn = document.getElementById("prodModalNext");
+  var counterEl = document.getElementById("prodModalCounter");
+
+  var slides = [];
+  var currentIdx = 0;
+
+  function renderSlide() {
+    if (!slides.length) {
+      slotEl.innerHTML = "";
+      prevBtn.hidden = true;
+      nextBtn.hidden = true;
+      counterEl.hidden = true;
+      return;
+    }
+    var s = slides[currentIdx];
+    slotEl.innerHTML = "";
+    if (s.type === "video") {
+      var v = document.createElement("video");
+      v.src = s.url;
+      v.controls = true;
+      v.autoplay = true;
+      v.muted = true;
+      v.playsInline = true;
+      v.className = "prod-modal-media";
+      slotEl.appendChild(v);
+    } else {
+      var img = document.createElement("img");
+      img.src = s.url;
+      img.alt = titleEl.textContent || "Product preview";
+      img.className = "prod-modal-media";
+      slotEl.appendChild(img);
+    }
+    var hasMany = slides.length > 1;
+    prevBtn.hidden = !hasMany;
+    nextBtn.hidden = !hasMany;
+    counterEl.hidden = !hasMany;
+    if (hasMany) {
+      counterEl.textContent = (currentIdx + 1) + " / " + slides.length;
+    }
+  }
+
+  function closeModal() {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    slotEl.innerHTML = "";
+  }
+
+  document.querySelectorAll(".js-open-product-modal").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var card = btn.closest(".prod-static-card");
-      var panel = card ? card.querySelector(".prod-details-panel") : null;
-      if (!panel) return;
-      var willShow = panel.hidden;
-      panel.hidden = !willShow;
-      card.classList.toggle("is-expanded", willShow);
-      btn.setAttribute("aria-expanded", willShow ? "true" : "false");
-      btn.textContent = willShow ? "Hide Full Details" : "View Full Details";
+      var row = btn.closest(".prod-showcase-row");
+      if (!row) return;
+      titleEl.textContent = (row.querySelector(".prod-showcase-title") || {}).textContent || "";
+      metaEl.innerHTML = (row.querySelector(".prod-showcase-eyebrow") || {}).innerHTML || "";
+      descEl.innerHTML = (row.querySelector(".js-prod-full-html") || {}).innerHTML || "";
+
+      slides = [];
+      row.querySelectorAll(".js-prod-media-data span").forEach(function (el) {
+        var url = el.getAttribute("data-url");
+        if (url) slides.push({ type: el.getAttribute("data-type") || "image", url: url });
+      });
+      currentIdx = 0;
+      renderSlide();
+
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
     });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function () {
+      if (!slides.length) return;
+      currentIdx = (currentIdx - 1 + slides.length) % slides.length;
+      renderSlide();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function () {
+      if (!slides.length) return;
+      currentIdx = (currentIdx + 1) % slides.length;
+      renderSlide();
+    });
+  }
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (doneBtn) doneBtn.addEventListener("click", closeModal);
+  if (modal) {
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeModal();
+    });
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && modal && !modal.hidden) closeModal();
   });
 });
 </script>
