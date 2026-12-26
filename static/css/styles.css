@@ -11,8 +11,8 @@
   --accent-soft: #F5F5F5;
   --bg-offwhite: #F5F5F5;
   --card-bg: #FFFFFF;
-  --text-main: #333333;
-  --text-muted: #5C5C5C;
+  --text-main: #383838;
+  --text-muted: #383838;
   --border-subtle: #E2E2E2;
   --success: #16A34A;
   --error: #DC2626;
@@ -3791,6 +3791,8 @@ textarea.career-bw-input {
   line-height: 1.12;
   letter-spacing: -0.025em;
   max-width: 700px;
+  text-align: right;
+  margin-left: auto;
 }
 .hero-industrial-actions {
   display: flex;
@@ -4690,7 +4692,7 @@ textarea.career-bw-input {
 .prod-showcase-excerpt {
   font-size: 1rem;
   line-height: 1.7;
-  color: #525252;
+  color: #383838;
   margin: 0 0 24px;
 }
 
@@ -4830,7 +4832,7 @@ textarea.career-bw-input {
 .prod-modal-desc {
   font-size: 0.98rem;
   line-height: 1.75;
-  color: #3F3F3F;
+  color: #383838;
   margin-bottom: 24px;
 }
 
