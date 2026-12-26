@@ -76,6 +76,15 @@
     {% block content %}{% endblock %}
   </main>
 
+  <!-- Smart Scroll Up/Down Arrow (shown on pages with > 2 sections) -->
+  <button id="scrollJumpBtn" type="button" class="scroll-jump-arrow is-down" hidden
+    aria-label="Scroll to bottom" title="Scroll down">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="6 9 12 15 18 9"></polyline>
+    </svg>
+  </button>
+
   <!-- Floating WhatsApp Contact Button -->
   <a href="https://wa.me/919905498038?text=Hello%20Team%2C%20could%20you%20please%20share%20more%20details%20of%20your%20software%20solutions%3F"
     class="whatsapp-float" target="_blank" rel="noopener noreferrer"
@@ -282,6 +291,38 @@
   </div>
 
   <script src="{% static 'js/main.js' %}"></script>
+  <script>
+    (function () {
+      var btn = document.getElementById("scrollJumpBtn");
+      if (!btn) return;
+      var sections = document.querySelectorAll("main > section");
+      if (sections.length <= 2) return;
+      btn.hidden = false;
+
+      var isUp = false;
+      function updateArrow() {
+        var maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var threshold = Math.max(200, maxScroll * 0.35);
+        isUp = window.scrollY > threshold;
+        btn.classList.toggle("is-up", isUp);
+        btn.classList.toggle("is-down", !isUp);
+        btn.setAttribute("aria-label", isUp ? "Scroll to top" : "Scroll to bottom");
+        btn.setAttribute("title", isUp ? "Back to top" : "Scroll down");
+      }
+
+      btn.addEventListener("click", function () {
+        if (isUp) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" });
+        }
+      });
+
+      window.addEventListener("scroll", updateArrow, { passive: true });
+      window.addEventListener("resize", updateArrow, { passive: true });
+      updateArrow();
+    })();
+  </script>
 </body>
 
 </html>

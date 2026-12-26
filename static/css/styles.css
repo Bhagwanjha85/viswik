@@ -4169,6 +4169,43 @@ textarea.career-bw-input {
   }
 }
 
+/* Floating Scroll Up/Down Arrow (no background, 3px stroke, subtle shadow) */
+.scroll-jump-arrow {
+  position: fixed;
+  right: 22px;
+  bottom: 92px;
+  z-index: 250;
+  width: 58px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  color: #2F2F2F;
+  cursor: pointer;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.38));
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.scroll-jump-arrow[hidden] {
+  display: none;
+}
+
+.scroll-jump-arrow svg {
+  transition: transform 0.25s ease;
+}
+
+.scroll-jump-arrow.is-up svg {
+  transform: rotate(180deg);
+}
+
+.scroll-jump-arrow:hover {
+  color: #E52822;
+}
+
 /* Floating WhatsApp Button */
 .whatsapp-float {
   position: fixed;
