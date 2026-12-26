@@ -209,52 +209,115 @@
       <p class="proc-flow-subtitle">A clear, step-by-step approach so you always know what we are building, what comes next, and how your system is supported after launch.</p>
     </div>
 
-    <div class="proc-detail-grid">
-      <article class="proc-detail-card">
-        <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
-        <div class="proc-card-inner">
-          <h3 class="card-title">Understand</h3>
-          <p class="card-text">We start by listening carefully to your business goals, target users, pain points, and exact functional requirements—whether you need a website, mobile app, ERP, CRM, or SEO campaign.</p>
-          <p class="proc-detail-meta"><strong>Output:</strong> Clear requirement brief &amp; practical suggestions.</p>
+    <div class="proc-timeline" id="procTimeline">
+      <div class="proc-timeline-track" aria-hidden="true">
+        <div class="proc-timeline-progress" id="procTimelineProgress"></div>
+      </div>
+
+      <article class="proc-tl-item is-active">
+        <div class="proc-tl-node" aria-hidden="true">01</div>
+        <div class="proc-tl-card">
+          <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
+          <div class="proc-card-inner">
+            <h3 class="card-title">Understand</h3>
+            <p class="card-text">We start by listening carefully to your business goals, target users, pain points, and exact functional requirements—whether you need a website, mobile app, ERP, CRM, or SEO campaign.</p>
+            <p class="proc-detail-meta"><strong>Output:</strong> Clear requirement brief &amp; practical suggestions.</p>
+          </div>
         </div>
       </article>
 
-      <article class="proc-detail-card">
-        <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
-        <div class="proc-card-inner">
-          <h3 class="card-title">Plan</h3>
-          <p class="card-text">We map the project scope, page wireframes, database architecture, milestone schedule, and transparent upfront cost estimate before writing a single line of code.</p>
-          <p class="proc-detail-meta"><strong>Output:</strong> Approved roadmap, UI blueprint &amp; fixed proposal.</p>
+      <article class="proc-tl-item">
+        <div class="proc-tl-node" aria-hidden="true">02</div>
+        <div class="proc-tl-card">
+          <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
+          <div class="proc-card-inner">
+            <h3 class="card-title">Plan</h3>
+            <p class="card-text">We map the project scope, page wireframes, database architecture, milestone schedule, and transparent upfront cost estimate before writing a single line of code.</p>
+            <p class="proc-detail-meta"><strong>Output:</strong> Approved roadmap, UI blueprint &amp; fixed proposal.</p>
+          </div>
         </div>
       </article>
 
-      <article class="proc-detail-card">
-        <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
-        <div class="proc-card-inner">
-          <h3 class="card-title">Develop &amp; Test</h3>
-          <p class="card-text">We build cleanly module by module with security, speed, and mobile responsiveness baked in. Every feature undergoes thorough QA testing and preview reviews with you.</p>
-          <p class="proc-detail-meta"><strong>Output:</strong> Working staging preview &amp; tested codebase.</p>
+      <article class="proc-tl-item">
+        <div class="proc-tl-node" aria-hidden="true">03</div>
+        <div class="proc-tl-card">
+          <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
+          <div class="proc-card-inner">
+            <h3 class="card-title">Develop &amp; Test</h3>
+            <p class="card-text">We build cleanly module by module with security, speed, and mobile responsiveness baked in. Every feature undergoes thorough QA testing and preview reviews with you.</p>
+            <p class="proc-detail-meta"><strong>Output:</strong> Working staging preview &amp; tested codebase.</p>
+          </div>
         </div>
       </article>
 
-      <article class="proc-detail-card">
-        <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
-        <div class="proc-card-inner">
-          <h3 class="card-title">Deploy</h3>
-          <p class="card-text">Once approved, we launch your website, app, or software live on production hosting with domain/SSL setup, performance checks, and clear handover documentation.</p>
-          <p class="proc-detail-meta"><strong>Output:</strong> Live production launch &amp; guided walkthrough.</p>
+      <article class="proc-tl-item">
+        <div class="proc-tl-node" aria-hidden="true">04</div>
+        <div class="proc-tl-card">
+          <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
+          <div class="proc-card-inner">
+            <h3 class="card-title">Deploy</h3>
+            <p class="card-text">Once approved, we launch your website, app, or software live on production hosting with domain/SSL setup, performance checks, and clear handover documentation.</p>
+            <p class="proc-detail-meta"><strong>Output:</strong> Live production launch &amp; guided walkthrough.</p>
+          </div>
         </div>
       </article>
 
-      <article class="proc-detail-card proc-detail-wide">
-        <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
-        <div class="proc-card-inner">
-          <h3 class="card-title">Maintenance &amp; Continuous Growth</h3>
-          <p class="card-text">Our commitment continues long after launch. We handle ongoing updates, backups, security patches, bug fixes, performance tuning, hosting assistance, and new feature additions so your platform stays fast, safe, and ready to scale as your business grows.</p>
-          <p class="proc-detail-meta"><strong>Output:</strong> Long-term reliability, backups, updates &amp; direct support.</p>
+      <article class="proc-tl-item">
+        <div class="proc-tl-node" aria-hidden="true">05</div>
+        <div class="proc-tl-card">
+          <img src="{% static 'images/process-bg.jpg' %}" alt="" class="proc-card-bg-img" aria-hidden="true" loading="lazy">
+          <div class="proc-card-inner">
+            <h3 class="card-title">Maintenance &amp; Continuous Growth</h3>
+            <p class="card-text">Our commitment continues long after launch. We handle ongoing updates, backups, security patches, bug fixes, performance tuning, hosting assistance, and new feature additions so your platform stays fast, safe, and ready to scale as your business grows.</p>
+            <p class="proc-detail-meta"><strong>Output:</strong> Long-term reliability, backups, updates &amp; direct support.</p>
+          </div>
         </div>
       </article>
     </div>
+
+    <script>
+      (function () {
+        var timeline = document.getElementById("procTimeline");
+        var progress = document.getElementById("procTimelineProgress");
+        if (!timeline || !progress) return;
+        var track = progress.parentElement;
+        var items = Array.prototype.slice.call(timeline.querySelectorAll(".proc-tl-item"));
+        var ticking = false;
+
+        function updateTrack() {
+          ticking = false;
+          var trackRect = track.getBoundingClientRect();
+          var triggerY = window.innerHeight * 0.62;
+          var filledPx = triggerY - trackRect.top;
+          var clamped = Math.max(0, Math.min(trackRect.height, filledPx));
+          var pct = trackRect.height > 0 ? (clamped / trackRect.height) * 100 : 0;
+          progress.style.height = pct + "%";
+
+          items.forEach(function (item, idx) {
+            var node = item.querySelector(".proc-tl-node");
+            if (!node) return;
+            var nodeRect = node.getBoundingClientRect();
+            var nodeCenter = nodeRect.top + nodeRect.height * 0.5;
+            if (idx === 0 || nodeCenter <= triggerY + 12) {
+              item.classList.add("is-active");
+            } else {
+              item.classList.remove("is-active");
+            }
+          });
+        }
+
+        function requestUpdate() {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateTrack);
+          }
+        }
+
+        window.addEventListener("scroll", requestUpdate, { passive: true });
+        window.addEventListener("resize", requestUpdate, { passive: true });
+        updateTrack();
+      })();
+    </script>
   </div>
 </section>
 
