@@ -4196,6 +4196,37 @@ textarea.career-bw-input {
   }
 }
 
+/* Industries We Serve (Plain Static Text Grid) */
+.industries-plain-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.industries-plain-item {
+  background: #F5F5F5;
+  border: 1px solid #E2E2E2;
+  border-radius: 8px;
+  padding: 20px 18px;
+  color: #383838;
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .industries-plain-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .industries-plain-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Floating Scroll Up/Down Arrow (no background, 3px stroke, subtle shadow) */
 .scroll-jump-arrow {
   position: fixed;
