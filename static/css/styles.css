@@ -4274,6 +4274,51 @@ textarea.career-bw-input {
   }
 }
 
+.proc-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.proc-detail-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E2E2;
+  border-radius: 12px;
+  padding: 26px;
+}
+
+.proc-detail-wide {
+  grid-column: 1 / -1;
+}
+
+.proc-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.proc-detail-top .proc-flow-circle {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0;
+}
+
+.proc-detail-meta {
+  font-size: 0.9rem;
+  color: var(--secondary);
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #E2E2E2;
+}
+
+@media (max-width: 768px) {
+  .proc-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 520px) {
   .proc-flow-row {
     grid-template-columns: 1fr;
