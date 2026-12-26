@@ -4176,7 +4176,7 @@ textarea.career-bw-input {
   bottom: 92px;
   z-index: 250;
   width: 58px;
-  height: 46px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -4184,7 +4184,7 @@ textarea.career-bw-input {
   border: none;
   box-shadow: none;
   padding: 0;
-  color: #E52822;
+  color: #2F2F2F;
   cursor: pointer;
   filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
   transition: transform 0.25s ease, color 0.2s ease;
@@ -4198,12 +4198,24 @@ textarea.career-bw-input {
   transition: transform 0.25s ease;
 }
 
-.scroll-jump-arrow.is-up svg {
-  transform: rotate(180deg);
+.scroll-jump-arrow.is-down {
+  color: #2F2F2F;
 }
 
-.scroll-jump-arrow:hover {
+.scroll-jump-arrow.is-down:hover {
+  color: #000000;
+}
+
+.scroll-jump-arrow.is-up {
+  color: #E52822;
+}
+
+.scroll-jump-arrow.is-up:hover {
   color: #C81E1A;
+}
+
+.scroll-jump-arrow.is-up svg {
+  transform: rotate(180deg);
 }
 
 /* Floating WhatsApp Button */
