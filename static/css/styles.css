@@ -4113,6 +4113,88 @@ textarea.career-bw-input {
   box-shadow: 0 12px 26px rgba(37, 211, 102, 0.52);
 }
 
+/* ==========================================================================
+   Fluid Scaling for Large Desktops, Projectors, 2K & 4K TVs
+   ========================================================================== */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1480px;
+  }
+
+  html {
+    font-size: 18px;
+  }
+
+  .container {
+    max-width: min(93vw, 1600px);
+    padding: 0 32px;
+  }
+
+  .hero-industrial {
+    max-height: 760px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --container-max: 1820px;
+  }
+
+  html {
+    font-size: 20px;
+  }
+
+  .container {
+    max-width: min(94vw, 2100px);
+    padding: 0 44px;
+  }
+
+  .section {
+    padding: 86px 0;
+  }
+
+  .hero-industrial {
+    min-height: 680px;
+    max-height: 860px;
+  }
+
+  .hero-industrial-title {
+    max-width: 980px;
+  }
+
+  .proc-flow-row {
+    max-width: 1480px;
+  }
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --container-max: 2440px;
+  }
+
+  html {
+    font-size: 24px;
+  }
+
+  .container {
+    max-width: 94vw;
+    padding: 0 60px;
+  }
+
+  .section {
+    padding: 100px 0;
+  }
+
+  .hero-industrial {
+    min-height: 780px;
+    max-height: 1020px;
+  }
+
+  .proc-flow-row {
+    max-width: 1920px;
+  }
+}
+
 @media (max-width: 520px) {
   .proc-flow-row {
     grid-template-columns: 1fr;
