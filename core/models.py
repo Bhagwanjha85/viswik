@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils.text import slugify
 
 
 class PortfolioProject(models.Model):
@@ -357,3 +358,60 @@ class CareerApplication(models.Model):
     def __str__(self):
         detail = self.duration if self.role_type == "internship" else (self.previous_experience or "Full-Time")
         return f"{self.full_name} — {self.position} ({detail})"
+
+
+class BlogPost(models.Model):
+    """Blog posts displayed in 'Latest @ Viswik' on Home and full detail pages."""
+
+    title = models.CharField(max_length=180)
+    slug = models.SlugField(max_length=200, unique=True, blank=True)
+    category = models.CharField(max_length=50, default="Update")
+    excerpt = models.CharField(max_length=280, blank=True)
+    content = models.TextField()
+    image_file = models.FileField(upload_to="blog/", blank=True, null=True)
+    image_url = models.CharField(max_length=300, blank=True)
+    image_data_uri = models.TextField(blank=True)
+    external_links = models.TextField(
+        blank=True,
+        help_text="One link per line (e.g. Read Docs | https://example.com or just https://example.com)",
+    )
+    is_featured = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-is_featured", "-created_at", "-id"]
+
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base = slugify(self.title)[:180] or "post"
+            slug = base
+            counter = 2
+            while BlogPost.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base}-{counter}"
+                counter += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
+    def display_image(self):
+        if self.image_url:
+            return self.image_url
+        if self.image_data_uri or self.image_file:
+            return f"/blog-image/{self.pk}/"
+        return "/static/images/service-erp.jpg"
+
+    def links_list(self):
+        items = []
+        for raw in (self.external_links or "").splitlines():
+            line = raw.strip()
+            if not line:
+                continue
+            if "|" in line:
+                label, url = [p.strip() for p in line.split("|", 1)]
+                if url:
+                    items.append({"label": label or url, "url": url})
+            elif line.startswith(("http://", "https://", "/")):
+                items.append({"label": line, "url": line})
+        return items
+
+    def __str__(self):
+        return f"{self.category}: {self.title}"

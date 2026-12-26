@@ -136,6 +136,29 @@
     </div>
 
     <div class="latest-grid">
+      {% if blog_posts %}
+        {% with featured=blog_posts.0 %}
+        <a href="{% url 'blog_detail' featured.slug %}" class="latest-feature">
+          <img src="{{ featured.display_image }}" alt="{{ featured.title }}" loading="lazy">
+          <div class="latest-feature-overlay">
+            <span class="latest-cat" style="color: #FFFFFF; border-color: #E52822;">{{ featured.category }}</span>
+            <h3 class="latest-feature-title">{{ featured.title }}</h3>
+          </div>
+        </a>
+        {% endwith %}
+
+        <div class="latest-subgrid">
+          {% for post in blog_posts|slice:"1:5" %}
+          <a href="{% url 'blog_detail' post.slug %}" class="latest-card">
+            <div class="latest-card-img">
+              <img src="{{ post.display_image }}" alt="{{ post.title }}" loading="lazy">
+            </div>
+            <span class="latest-cat">{{ post.category }}</span>
+            <h3 class="latest-title">{{ post.title }}</h3>
+          </a>
+          {% endfor %}
+        </div>
+      {% else %}
       <a href="{% url 'portfolio' %}" class="latest-feature">
         <img src="{% static 'images/service-erp.jpg' %}" alt="Integrated Business ERP &amp; Operations Dashboard" loading="lazy">
         <div class="latest-feature-overlay">
@@ -177,6 +200,7 @@
           <h3 class="latest-title">Proven SEO &amp; Digital Visibility</h3>
         </a>
       </div>
+      {% endif %}
     </div>
   </div>
 </section>

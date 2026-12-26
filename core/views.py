@@ -16,6 +16,7 @@ from .chatbot_kb import get_chatbot_reply
 from .forms import ContactInquiryForm, QuickHomeInquiryForm
 from .models import (
     AboutContent,
+    BlogPost,
     CareerApplication,
     ContactInquiry,
     HomeSolutionShowcase,
@@ -178,6 +179,11 @@ def home(request):
     except (OperationalError, ProgrammingError):
         testimonials = []
 
+    try:
+        blog_posts = list(BlogPost.objects.defer("image_data_uri")[:5])
+    except (OperationalError, ProgrammingError):
+        blog_posts = []
+
     return render(
         request,
         "core/home.html",
@@ -185,6 +191,7 @@ def home(request):
             "active_page": "home",
             "quick_form": quick_form,
             "testimonials": testimonials,
+            "blog_posts": blog_posts,
         },
     )
 
@@ -489,6 +496,37 @@ def privacy(request):
 def healthz(request):
     """Lightweight health check endpoint for Render (no DB query)."""
     return HttpResponse("ok", content_type="text/plain")
+
+
+def blog_detail(request, slug):
+    post = get_object_or_404(BlogPost, slug=slug)
+    return render(request, "core/blog_detail.html", {"active_page": "home", "post": post})
+
+
+def blog_image_view(request, pk):
+    post = get_object_or_404(BlogPost, pk=pk)
+    if post.image_data_uri and "," in post.image_data_uri:
+        header, b64_part = post.image_data_uri.split(",", 1)
+        mime = header[5:].split(";", 1)[0] or "image/jpeg"
+        try:
+            raw = base64.b64decode(b64_part)
+        except Exception:
+            raise Http404("Invalid blog image.")
+        resp = HttpResponse(raw, content_type=mime)
+        resp["Cache-Control"] = "public, max-age=604800, immutable"
+        return resp
+    if post.image_file:
+        try:
+            with post.image_file.open("rb") as f:
+                data = f.read()
+        except Exception:
+            raise Http404("Blog image not found.")
+        resp = HttpResponse(data, content_type="image/jpeg")
+        resp["Cache-Control"] = "public, max-age=604800, immutable"
+        return resp
+    if post.image_url:
+        return redirect(post.image_url)
+    raise Http404("Blog image not found.")
 
 
 def media_asset_view(request, pk):

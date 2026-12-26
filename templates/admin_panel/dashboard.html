@@ -49,6 +49,7 @@
         <a href="/admin/?tab=careers" class="admin-nav-btn {% if tab == 'careers' %}active{% endif %}">Careers ({{ careers.count }})</a>
         <a href="/admin/?tab=testimonials" class="admin-nav-btn {% if tab == 'testimonials' %}active{% endif %}">Testimonials ({{ testimonials.count }})</a>
         <a href="/admin/?tab=portfolio" class="admin-nav-btn {% if tab == 'portfolio' %}active{% endif %}">Portfolio ({{ portfolio_items.count }})</a>
+        <a href="/admin/?tab=blogs" class="admin-nav-btn {% if tab == 'blogs' %}active{% endif %}">Blog Posts ({{ blogs.count }})</a>
         <a href="/admin/?tab=showcase" class="admin-nav-btn {% if tab == 'showcase' %}active{% endif %}">Home Solutions ({{ showcases.count }})</a>
         <a href="/admin/?tab=services" class="admin-nav-btn {% if tab == 'services' %}active{% endif %}">Our Services ({{ services.count }})</a>
         <a href="/admin/?tab=stages" class="admin-nav-btn {% if tab == 'stages' %}active{% endif %}">6 Project Stages ({{ stages.count }})</a>
@@ -368,6 +369,67 @@
                   <a href="/admin/?tab=stages&edit={{ st.pk }}" class="btn btn-outline btn-sm">Edit</a>
                 </div>
               {% empty %}<p class="text-muted">No stages.</p>{% endfor %}
+            </form>
+          </div>
+        </div>
+
+      {% elif tab == 'blogs' %}
+        <h1 class="section-title">Blog Posts (Latest @ Viswik)</h1>
+        <p class="text-muted mt-8">Published articles appear in the <strong>Latest @ Viswik</strong> section on the Home page with full detail pages and optional reference links.</p>
+        <div class="grid-2 mt-16">
+          <div class="card">
+            <h3>{% if edit_obj %}Edit Blog Post{% else %}Add New Blog Post{% endif %}</h3>
+            <form method="post" enctype="multipart/form-data" class="mt-16">
+              {% csrf_token %}
+              {% if edit_obj %}
+                <input type="hidden" name="action" value="edit_item"><input type="hidden" name="model_name" value="blog"><input type="hidden" name="pk" value="{{ edit_obj.pk }}">
+              {% else %}
+                <input type="hidden" name="action" value="add_blog">
+              {% endif %}
+              <div class="form-group"><label class="form-label">Title *</label><input class="form-control" name="title" value="{{ edit_obj.title|default:'' }}" required></div>
+              <div class="form-group"><label class="form-label">Category</label><input class="form-control" name="category" value="{{ edit_obj.category|default:'Update' }}" placeholder="Case Study, Product, Update, Web"></div>
+              <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.9rem; cursor: pointer;">
+                  <input type="checkbox" name="is_featured" {% if edit_obj.is_featured %}checked{% endif %}> Feature as main highlight card on Home
+                </label>
+              </div>
+              <div class="form-group"><label class="form-label">Short Excerpt (Optional)</label><textarea class="form-control" name="excerpt" rows="2" placeholder="Short summary shown below the title">{{ edit_obj.excerpt|default:'' }}</textarea></div>
+              <div class="form-group"><label class="form-label">Detailed Content *</label><textarea class="form-control" name="content" rows="7" required placeholder="Write the full blog article here...">{{ edit_obj.content|default:'' }}</textarea></div>
+              <div class="form-group"><label class="form-label">Upload Cover Image</label><input class="form-control" type="file" name="image_file" accept="image/*"></div>
+              <div class="form-group"><label class="form-label">Or Cover Image URL</label><input class="form-control" type="url" name="image_url" value="{{ edit_obj.image_url|default:'' }}" placeholder="https://..."></div>
+              <div class="form-group">
+                <label class="form-label">More Links (Optional)</label>
+                <textarea class="form-control" name="external_links" rows="4" placeholder="Live Demo | https://example.com&#10;Documentation | https://docs.example.com">{{ edit_obj.external_links|default:'' }}</textarea>
+                <div class="fmt-hint">One link per line: <code>Label | https://...</code> or just <code>https://...</code></div>
+              </div>
+              <div class="btn-group">
+                <button type="submit" class="btn btn-primary">{% if edit_obj %}Update Post{% else %}Publish Post{% endif %}</button>
+                {% if edit_obj %}<a href="/admin/?tab=blogs" class="btn btn-outline">Cancel</a>{% endif %}
+              </div>
+            </form>
+          </div>
+          <div class="card">
+            <form id="bulkForm-blog" method="post" action="{% url 'viswik_admin_bulk_delete' 'blog' %}">
+              {% csrf_token %}
+              <div class="bulk-bar">
+                <label style="font-weight: 700; font-size: 0.9rem;"><input type="checkbox" class="select-all-box" data-target="bulkForm-blog"> Select All</label>
+                <button type="button" class="btn btn-outline btn-sm open-del-modal" data-form="bulkForm-blog" style="color: #DC2626; border-color: #DC2626;">Delete Selected</button>
+              </div>
+              {% for b in blogs %}
+                <div class="open-item" style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+                  <label style="display: flex; align-items: center; gap: 8px;">
+                    <input type="checkbox" name="selected_ids" value="{{ b.pk }}">
+                    <span>
+                      <strong>{{ b.title }}</strong>{% if b.is_featured %} <span style="color: #E52822; font-size: 0.75rem; font-weight: 700;">[Featured]</span>{% endif %}<br>
+                      <span class="text-muted" style="font-size: 0.78rem;">{{ b.category }} &bull; {{ b.created_at|date:"M d, Y" }}</span>
+                    </span>
+                  </label>
+                  <div style="display: flex; gap: 6px; flex-shrink: 0;">
+                    <a href="{% url 'blog_detail' b.slug %}" target="_blank" class="btn btn-outline btn-sm">View</a>
+                    <a href="/admin/?tab=blogs&edit={{ b.pk }}" class="btn btn-outline btn-sm">Edit</a>
+                  </div>
+                </div>
+              {% empty %}<p class="text-muted">No blog posts yet. Add your first post to power Latest @ Viswik on the Home page.</p>{% endfor %}
             </form>
           </div>
         </div>

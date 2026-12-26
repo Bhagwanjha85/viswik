@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load format_text %}
+
+{% block title %}{{ post.title }} | Viswik{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / Latest @ Viswik / {{ post.category }}</div>
+    <h1 class="page-banner-title">{{ post.title }}</h1>
+    <p class="page-banner-desc">{{ post.category }} &bull; {{ post.created_at|date:"F d, Y" }}</p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container" style="max-width: 860px;">
+    {% if post.image_url or post.image_file or post.image_data_uri %}
+    <div style="margin-bottom: 28px; border-radius: 14px; overflow: hidden; border: 1px solid #E2E2E2;">
+      <img src="{{ post.display_image }}" alt="{{ post.title }}" style="width: 100%; max-height: 460px; object-fit: cover; display: block;">
+    </div>
+    {% endif %}
+
+    {% if post.excerpt %}
+      <p style="font-size: 1.12rem; font-weight: 600; color: #2F2F2F; line-height: 1.65; margin-bottom: 20px;">{{ post.excerpt }}</p>
+    {% endif %}
+
+    <div class="reading-content" style="font-size: 1rem; line-height: 1.8; color: #333333;">
+      {{ post.content|simple_format }}
+    </div>
+
+    {% if post.links_list %}
+    <div class="card mt-32" style="background: #F5F5F5;">
+      <h2 class="card-title" style="margin-bottom: 12px;">More Links &amp; Resources</h2>
+      <ul class="clean-list">
+        {% for lnk in post.links_list %}
+          <li><a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" style="color: #E52822; font-weight: 700; text-decoration: underline;">{{ lnk.label }} &rarr;</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    <div class="btn-group mt-32">
+      <a href="{% url 'home' %}" class="btn btn-outline">&larr; Back to Home</a>
+      <a href="{% url 'contact' %}" class="btn btn-primary">Discuss a Project</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

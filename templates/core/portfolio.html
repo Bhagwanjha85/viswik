@@ -1,15 +1,15 @@
 {% extends "base.html" %}
 {% load static format_text %}
 
-{% block title %}Portfolio | Viswik — Completed Software &amp; Hardware Work{% endblock %}
+{% block title %}Products &amp; Portfolio | Viswik{% endblock %}
 
 {% block content %}
 <section class="page-banner">
   <div class="container">
-    <div class="breadcrumb">Home / Portfolio</div>
-    <h1 class="page-banner-title">Portfolio &amp; Sample Builds</h1>
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / Products</div>
+    <h1 class="page-banner-title">Products &amp; Sample Builds</h1>
     <p class="page-banner-desc">
-      Representative projects demonstrating how we organize software, websites, applications, and hardware into practical systems.
+      Click any product card below to view full details, features, and previews.
     </p>
   </div>
 </section>
@@ -17,11 +17,11 @@
 <section class="section section-white">
   <div class="container">
     <div class="section-header">
-      <h2 class="section-title"><span class="hl-accent">Browse Selected Work</span></h2>
-      <p class="section-subtitle">Select a category below to view matching software, hardware, or combined builds.</p>
+      <h2 class="section-title"><span class="hl-accent">Browse Products</span></h2>
+      <p class="section-subtitle">Select a category below and click any product box to view its details.</p>
     </div>
 
-    <div class="filter-bar" role="group" aria-label="Portfolio Category Filter">
+    <div class="filter-bar" role="group" aria-label="Product Category Filter">
       <button class="filter-btn {% if selected_category == 'all' or not selected_category %}active{% endif %}" type="button" data-filter="all">ALL PROJECTS</button>
       <button class="filter-btn {% if selected_category == 'software' %}active{% endif %}" type="button" data-filter="software">WEBSITE / WEB APP</button>
       <button class="filter-btn {% if selected_category == 'application' %}active{% endif %}" type="button" data-filter="application">APPLICATION</button>
@@ -31,45 +31,47 @@
 
     <div class="grid-3">
       {% for item in portfolio_items %}
-      <article class="card portfolio-item" data-category="{% if item.category == 'both' %}both hardware software application{% else %}{{ item.category }}{% endif %}">
+      <article class="card portfolio-item prod-static-card" data-category="{% if item.category == 'both' %}both hardware software application{% else %}{{ item.category }}{% endif %}">
         <div>
-          {% if item.media_items %}
-            <div class="media-slider">
-              {% for m in item.media_items %}
-                <div class="media-slide {% if forloop.first %}active{% endif %}">
-                  {% if m.media_type == 'video' %}
-                    <video class="project-thumb" autoplay muted loop playsinline controls><source src="{{ m.url }}" type="video/mp4"></video>
-                  {% else %}
-                    <img src="{{ m.url }}" alt="{{ item.title }}" loading="lazy" class="project-thumb js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.summary }}" style="cursor: zoom-in;">
-                    <button type="button" class="zoom-toggle-btn js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.summary }}">View Full</button>
-                  {% endif %}
-                </div>
-              {% endfor %}
-              {% if item.media_items|length > 1 %}
-                <button type="button" class="media-arrow media-arrow-prev" aria-label="Previous media">&lsaquo;</button>
-                <button type="button" class="media-arrow media-arrow-next" aria-label="Next media">&rsaquo;</button>
-              {% endif %}
-            </div>
-          {% elif item.category == 'hardware' %}
-            <img src="{% static 'images/project-hardware.svg' %}" alt="{{ item.title }}" class="project-thumb">
-          {% elif item.category == 'both' %}
-            <img src="{% static 'images/project-app.svg' %}" alt="{{ item.title }}" class="project-thumb">
-          {% else %}
-            <img src="{% static 'images/project-web.svg' %}" alt="{{ item.title }}" class="project-thumb">
-          {% endif %}
           <span class="seq-num">{{ item.sequence_label }}</span>
-          <h3 class="card-title"><span class="hl-sub">{{ item.title }}</span></h3>
-          <p class="card-text card-clamp">{{ item.summary }}</p>
-          {% if item.summary|length > 110 %}
-            <button type="button" class="read-more-link js-read-more" data-title="{{ item.title }}">Read More &rarr;</button>
-          {% endif %}
-          <div class="js-full-content" hidden>{{ item.summary|simple_format }}</div>
-        </div>
-        <div class="tag-row">
-          <span class="tag tag-primary">
-            {% if item.category == 'application' %}Application{% elif item.category == 'hardware' %}Hardware &amp; Robotics{% elif item.category == 'both' %}Combined System{% else %}Website / Web App{% endif %}
-          </span>
-          <span class="tag tag-accent">{{ item.sector_tag }}</span>
+          <h3 class="card-title">{{ item.title }}</h3>
+          <div class="tag-row" style="margin-top: 6px; margin-bottom: 12px;">
+            <span class="tag tag-primary">
+              {% if item.category == 'application' %}Application{% elif item.category == 'hardware' %}Hardware &amp; Robotics{% elif item.category == 'both' %}Combined System{% else %}Website / Web App{% endif %}
+            </span>
+            <span class="tag tag-accent">{{ item.sector_tag }}</span>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm js-prod-toggle" aria-expanded="false">View Details</button>
+
+          <div class="prod-details-panel" hidden>
+            {% if item.media_items %}
+              <div class="media-slider mt-16">
+                {% for m in item.media_items %}
+                  <div class="media-slide {% if forloop.first %}active{% endif %}">
+                    {% if m.media_type == 'video' %}
+                      <video class="project-thumb" autoplay muted loop playsinline controls><source src="{{ m.url }}" type="video/mp4"></video>
+                    {% else %}
+                      <img src="{{ m.url }}" alt="{{ item.title }}" loading="lazy" class="project-thumb js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.summary }}" style="cursor: zoom-in;">
+                      <button type="button" class="zoom-toggle-btn js-zoom-trigger" data-full-src="{{ m.url }}" data-title="{{ item.title }}" data-desc="{{ item.summary }}">View Full</button>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+                {% if item.media_items|length > 1 %}
+                  <button type="button" class="media-arrow media-arrow-prev" aria-label="Previous media">&lsaquo;</button>
+                  <button type="button" class="media-arrow media-arrow-next" aria-label="Next media">&rsaquo;</button>
+                {% endif %}
+              </div>
+            {% elif item.category == 'hardware' %}
+              <img src="{% static 'images/project-hardware.svg' %}" alt="{{ item.title }}" class="project-thumb mt-16">
+            {% elif item.category == 'both' %}
+              <img src="{% static 'images/project-app.svg' %}" alt="{{ item.title }}" class="project-thumb mt-16">
+            {% else %}
+              <img src="{% static 'images/project-web.svg' %}" alt="{{ item.title }}" class="project-thumb mt-16">
+            {% endif %}
+
+            <div class="card-text mt-16">{{ item.summary|simple_format }}</div>
+          </div>
         </div>
       </article>
       {% endfor %}
@@ -89,4 +91,20 @@
     </div>
   </div>
 </section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".js-prod-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var card = btn.closest(".prod-static-card");
+      var panel = card ? card.querySelector(".prod-details-panel") : null;
+      if (!panel) return;
+      var willShow = panel.hidden;
+      panel.hidden = !willShow;
+      btn.setAttribute("aria-expanded", willShow ? "true" : "false");
+      btn.textContent = willShow ? "Hide Details" : "View Details";
+    });
+  });
+});
+</script>
 {% endblock %}

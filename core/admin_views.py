@@ -9,6 +9,7 @@ from django.views.decorators.http import require_POST
 
 from .models import (
     AboutContent,
+    BlogPost,
     CareerApplication,
     ContactInquiry,
     HomeSolutionShowcase,
@@ -232,6 +233,28 @@ def admin_dashboard(request):
             messages.success(request, "Project stage saved.")
             return redirect("/admin/?tab=stages")
 
+        if action == "add_blog":
+            img_file = request.FILES.get("image_file")
+            data_uri = ""
+            if img_file and img_file.size <= 5 * 1024 * 1024:
+                ctype = (getattr(img_file, "content_type", "") or "").lower()
+                mime = ctype if ctype.startswith("image/") else "image/jpeg"
+                data_uri = f"data:{mime};base64,{base64.b64encode(img_file.read()).decode('ascii')}"
+                img_file.seek(0)
+            BlogPost.objects.create(
+                title=request.POST.get("title", "").strip(),
+                category=request.POST.get("category", "Update").strip() or "Update",
+                excerpt=request.POST.get("excerpt", "").strip()[:280],
+                content=request.POST.get("content", "").strip(),
+                image_url=request.POST.get("image_url", "").strip(),
+                image_file=img_file,
+                image_data_uri=data_uri,
+                external_links=request.POST.get("external_links", "").strip(),
+                is_featured=request.POST.get("is_featured") == "on",
+            )
+            messages.success(request, "Blog post published to Latest @ Viswik.")
+            return redirect("/admin/?tab=blogs")
+
         if action == "save_about":
             about_obj = AboutContent.objects.first() or AboutContent()
             about_obj.heading = request.POST.get("heading", "").strip()
@@ -302,6 +325,26 @@ def admin_dashboard(request):
                 obj.save()
                 messages.success(request, "Service updated.")
                 return redirect("/admin/?tab=services")
+            if model_name == "blog":
+                obj = get_object_or_404(BlogPost, pk=pk)
+                obj.title = request.POST.get("title", obj.title).strip()
+                obj.category = request.POST.get("category", obj.category).strip() or "Update"
+                obj.excerpt = request.POST.get("excerpt", obj.excerpt).strip()[:280]
+                obj.content = request.POST.get("content", obj.content).strip()
+                obj.image_url = request.POST.get("image_url", obj.image_url).strip()
+                obj.external_links = request.POST.get("external_links", obj.external_links).strip()
+                obj.is_featured = request.POST.get("is_featured") == "on"
+                img_file = request.FILES.get("image_file")
+                if img_file:
+                    obj.image_file = img_file
+                    if img_file.size <= 5 * 1024 * 1024:
+                        ctype = (getattr(img_file, "content_type", "") or "").lower()
+                        mime = ctype if ctype.startswith("image/") else "image/jpeg"
+                        obj.image_data_uri = f"data:{mime};base64,{base64.b64encode(img_file.read()).decode('ascii')}"
+                        img_file.seek(0)
+                obj.save()
+                messages.success(request, "Blog post updated.")
+                return redirect("/admin/?tab=blogs")
             if model_name == "stage":
                 obj = get_object_or_404(ProjectStage, pk=pk)
                 obj.stage_number = int(request.POST.get("stage_number") or obj.stage_number)
@@ -319,6 +362,7 @@ def admin_dashboard(request):
             "showcase": HomeSolutionShowcase,
             "services": ServiceItem,
             "stages": ProjectStage,
+            "blogs": BlogPost,
         }
         cls = edit_map.get(tab)
         if cls:
@@ -334,6 +378,7 @@ def admin_dashboard(request):
         "showcases": HomeSolutionShowcase.objects.all(),
         "services": ServiceItem.objects.all(),
         "stages": ProjectStage.objects.all(),
+        "blogs": BlogPost.objects.defer("image_data_uri"),
         "about_obj": AboutContent.objects.first(),
     }
     return render(request, "admin_panel/dashboard.html", context)
@@ -351,6 +396,7 @@ def admin_delete_item(request, model_name, pk):
         "showcase": (HomeSolutionShowcase, "showcase"),
         "service": (ServiceItem, "services"),
         "stage": (ProjectStage, "stages"),
+        "blog": (BlogPost, "blogs"),
     }
     entry = model_map.get(model_name)
     if entry:
@@ -374,6 +420,7 @@ def admin_bulk_delete(request, model_name):
         "showcase": (HomeSolutionShowcase, "showcase"),
         "service": (ServiceItem, "services"),
         "stage": (ProjectStage, "stages"),
+        "blog": (BlogPost, "blogs"),
     }
     entry = model_map.get(model_name)
     if entry:
