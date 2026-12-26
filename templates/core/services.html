@@ -284,8 +284,27 @@
         var items = Array.prototype.slice.call(timeline.querySelectorAll(".proc-tl-item"));
         var ticking = false;
 
+        function syncTrackBounds() {
+          if (items.length < 2) {
+            track.style.height = "0px";
+            return;
+          }
+          var firstNode = items[0].querySelector(".proc-tl-node");
+          var lastNode = items[items.length - 1].querySelector(".proc-tl-node");
+          if (!firstNode || !lastNode) return;
+          var tlRect = timeline.getBoundingClientRect();
+          var firstRect = firstNode.getBoundingClientRect();
+          var lastRect = lastNode.getBoundingClientRect();
+          var startY = (firstRect.top - tlRect.top) + firstRect.height * 0.5;
+          var endY = (lastRect.top - tlRect.top) + lastRect.height * 0.5;
+          track.style.top = startY + "px";
+          track.style.bottom = "auto";
+          track.style.height = Math.max(0, endY - startY) + "px";
+        }
+
         function updateTrack() {
           ticking = false;
+          syncTrackBounds();
           var trackRect = track.getBoundingClientRect();
           var triggerY = window.innerHeight * 0.62;
           var filledPx = triggerY - trackRect.top;
