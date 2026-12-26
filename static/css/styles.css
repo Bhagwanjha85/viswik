@@ -3474,6 +3474,24 @@ textarea.career-bw-input {
 .page-banner {
   background: linear-gradient(135deg, #242424 0%, #363636 100%);
   border-bottom: 4px solid var(--primary);
+  color: #FFFFFF;
+}
+
+.page-banner .breadcrumb,
+.page-banner .breadcrumb a {
+  color: #E2E8F0;
+}
+
+.page-banner .breadcrumb a:hover {
+  color: #FFFFFF;
+}
+
+.page-banner .page-banner-title {
+  color: #FFFFFF;
+}
+
+.page-banner .page-banner-desc {
+  color: #F1F5F9;
 }
 
 .card,
