@@ -8,24 +8,26 @@
   <link rel="icon" type="image/svg+xml" href="{% static 'images/viswik-logo.svg' %}">
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
   <style>
-    .admin-shell { display: grid; grid-template-columns: 240px 1fr; height: 100vh; overflow: hidden; }
-    .admin-side { background: #0B1730; color: #FFFFFF; padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; height: 100vh; overflow-y: auto; position: sticky; top: 0; }
-    .admin-nav-btn { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; color: #CBD5E1; }
-    .admin-nav-btn:hover, .admin-nav-btn.active { background: #2563EB; color: #FFFFFF; }
-    .admin-main { padding: 28px 32px; background: #F8FAFC; height: 100vh; overflow-y: auto; }
-    .bulk-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #CBD5E1; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .admin-shell { display: grid; grid-template-columns: 248px 1fr; height: 100vh; overflow: hidden; }
+    .admin-side { background: #2F2F2F; color: #FFFFFF; padding: 22px 16px; display: flex; flex-direction: column; justify-content: space-between; height: 100vh; overflow-y: auto; position: sticky; top: 0; border-right: 3px solid #E52822; }
+    .admin-nav-btn { display: block; width: 100%; text-align: left; padding: 10px 12px; margin-bottom: 6px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; color: #D4D4D4; }
+    .admin-nav-btn:hover { background: #3D3D3D; color: #FFFFFF; }
+    .admin-nav-btn.active { background: #E52822; color: #FFFFFF; }
+    .admin-main { padding: 28px 32px; background: #F5F5F5; height: 100vh; overflow-y: auto; }
+    .admin-main .card:hover { transform: none; box-shadow: none; border-color: #E2E2E2; }
+    .bulk-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #E2E2E2; }
     .btn-sm { padding: 5px 10px; font-size: 0.78rem; }
-    .del-modal-backdrop { position: fixed; inset: 0; background: rgba(11, 23, 48, 0.65); display: flex; align-items: center; justify-content: center; z-index: 500; padding: 20px; }
+    .del-modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); display: flex; align-items: center; justify-content: center; z-index: 500; padding: 20px; }
     .del-modal-backdrop[hidden] { display: none; }
-    .del-modal-box { width: 100%; max-width: 420px; background: #FFFFFF; border: 2px solid #000000; border-radius: 6px; overflow: hidden; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
-    .del-modal-banner { padding: 16px 20px; color: #FFFFFF; font-weight: 800; font-size: 1.05rem; background: linear-gradient(135deg, #DC2626, #991B1B, #F97316, #EF4444); background-size: 300% 300%; animation: redGradAnim 3s ease infinite; }
-    @keyframes redGradAnim { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
-    .del-modal-body { padding: 20px; color: #1E293B; font-size: 0.95rem; }
+    .del-modal-box { width: 100%; max-width: 420px; background: #FFFFFF; border: 1px solid #2F2F2F; border-radius: 8px; overflow: hidden; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35); }
+    .del-modal-banner { padding: 16px 20px; color: #FFFFFF; font-weight: 800; font-size: 1.05rem; background: #E52822; }
+    .del-modal-body { padding: 20px; color: #333333; font-size: 0.95rem; }
     .del-modal-actions { display: flex; justify-content: flex-end; gap: 10px; padding: 0 20px 20px; }
     .fmt-toolbar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
-    .fmt-btn { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 4px; padding: 3px 9px; font-size: 0.8rem; font-weight: 700; color: #0B1730; cursor: pointer; }
-    .fmt-btn:hover { background: #EFF6FF; border-color: #2563EB; color: #2563EB; }
-    .fmt-hint { font-size: 0.72rem; color: #64748B; margin-top: 3px; }
+    .fmt-btn { background: #FFFFFF; border: 1px solid #E2E2E2; border-radius: 4px; padding: 3px 9px; font-size: 0.8rem; font-weight: 700; color: #2F2F2F; cursor: pointer; }
+    .fmt-btn:hover { background: #F5F5F5; border-color: #E52822; color: #E52822; }
+    .fmt-hint { font-size: 0.72rem; color: #5C5C5C; margin-top: 3px; }
     @media (max-width: 860px) { .admin-shell { grid-template-columns: 1fr; height: auto; overflow: visible; } .admin-side, .admin-main { height: auto; position: static; overflow-y: visible; } }
   </style>
 </head>
@@ -34,10 +36,10 @@
     <aside class="admin-side">
       <div>
         <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 24px;">
-          <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="36" height="36">
+          <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="38" height="38">
           <div>
-            <strong style="font-size: 1.1rem;">Viswik Admin</strong>
-            <div style="font-size: 0.72rem; color: #38BDF8;">{{ request.user.username }}</div>
+            <strong style="font-size: 1.08rem; letter-spacing: -0.01em;">VISWIK ADMIN</strong>
+            <div style="font-size: 0.74rem; color: #E52822; font-weight: 600;">{{ request.user.username }}</div>
           </div>
         </div>
         <a href="/admin/?tab=inquiries" class="admin-nav-btn {% if tab == 'inquiries' %}active{% endif %}">Inquiries ({{ inquiries.count }})</a>
@@ -50,11 +52,11 @@
         <a href="/admin/?tab=about" class="admin-nav-btn {% if tab == 'about' %}active{% endif %}">About Page</a>
       </div>
 
-      <div style="padding-top: 16px; border-top: 1px solid #1E293B;">
-        <a href="{% url 'home' %}" class="admin-nav-btn" style="color: #38BDF8;">View Live Site &rarr;</a>
+      <div style="padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.14);">
+        <a href="{% url 'home' %}" class="admin-nav-btn" style="color: #FFFFFF;">View Live Site &rarr;</a>
         <form method="post" action="{% url 'viswik_admin_logout' %}">
           {% csrf_token %}
-          <button type="submit" class="admin-nav-btn" style="background: #1E293B; border: none; cursor: pointer;">Logout</button>
+          <button type="submit" class="admin-nav-btn" style="background: #3D3D3D; color: #FFFFFF; border: none; cursor: pointer;">Logout</button>
         </form>
       </div>
     </aside>
@@ -124,9 +126,9 @@
                   <td>{{ app.college_or_city|default:"-" }}</td>
                   <td>
                     {% if app.resume_filename or app.resume_file %}
-                      <a href="{% url 'viswik_admin_resume' app.pk %}" target="_blank" rel="noopener" style="color: #2563EB; font-weight: 700; text-decoration: underline;">View / Download PDF{% if app.resume_filename %} ({{ app.resume_filename }}){% endif %}</a><br>
+                      <a href="{% url 'viswik_admin_resume' app.pk %}" target="_blank" rel="noopener" style="color: #E52822; font-weight: 700; text-decoration: underline;">View / Download PDF{% if app.resume_filename %} ({{ app.resume_filename }}){% endif %}</a><br>
                     {% elif app.portfolio_or_resume_url %}
-                      <a href="{{ app.portfolio_or_resume_url }}" target="_blank" rel="noopener" style="color: #2563EB; font-weight: 600;">View Legacy Link</a><br>
+                      <a href="{{ app.portfolio_or_resume_url }}" target="_blank" rel="noopener" style="color: #E52822; font-weight: 600;">View Legacy Link</a><br>
                     {% endif %}
                     {{ app.cover_note|default:"-" }}
                   </td>

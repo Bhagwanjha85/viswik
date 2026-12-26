@@ -8,13 +8,13 @@
   <link rel="icon" type="image/svg+xml" href="{% static 'images/viswik-logo.svg' %}">
   <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
-<body style="background-color: #0B1730; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;">
-  <div class="card" style="width: 100%; max-width: 420px; padding: 32px;">
-    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 20px;">
-      <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="40" height="40">
+<body style="background-color: #2F2F2F; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;">
+  <div class="card" style="width: 100%; max-width: 420px; padding: 34px; border-top: 4px solid #E52822; border-radius: 12px; transition: none; transform: none;">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 22px;">
+      <img src="{% static 'images/viswik-logo.svg' %}" alt="Viswik" width="44" height="44">
       <div>
-        <strong style="font-size: 1.25rem; color: #0B1730;">Viswik Admin</strong>
-        <div style="font-size: 0.78rem; color: #475569;">Sign in to manage website content</div>
+        <strong style="font-size: 1.25rem; color: #2F2F2F; letter-spacing: -0.02em;">VISWIK ADMIN</strong>
+        <div style="font-size: 0.8rem; color: #5C5C5C;">Sign in to manage website content</div>
       </div>
     </div>
 
@@ -34,11 +34,11 @@
         <label class="form-label" for="id_password">Password</label>
         <input class="form-control" type="password" name="password" id="id_password" required>
       </div>
-      <button type="submit" class="btn btn-primary" style="width: 100%;">Login to Dashboard</button>
+      <button type="submit" class="btn btn-primary" style="width: 100%; transition: none;">Login to Dashboard</button>
     </form>
 
-    <div style="margin-top: 16px; text-align: center; font-size: 0.85rem;">
-      <a href="{% url 'home' %}" style="color: #2563EB; font-weight: 600;">&larr; Back to Website</a>
+    <div style="margin-top: 18px; text-align: center; font-size: 0.86rem;">
+      <a href="{% url 'home' %}" style="color: #E52822; font-weight: 700;">&larr; Back to Website</a>
     </div>
   </div>
 </body>
