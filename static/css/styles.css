@@ -4281,34 +4281,28 @@ textarea.career-bw-input {
 }
 
 .proc-detail-card {
-  position: relative;
-  overflow: hidden;
-  background: rgba(255, 255, 255, 0.72);
+  background: #FFFFFF;
   border: 1px solid #E2E2E2;
   border-radius: 12px;
-  padding: 28px;
-}
-
-.proc-detail-card::after {
-  content: attr(data-step);
-  position: absolute;
-  right: 18px;
-  bottom: -14px;
-  font-size: 5rem;
-  font-weight: 800;
-  line-height: 1;
-  color: rgba(47, 47, 47, 0.06);
-  pointer-events: none;
-  user-select: none;
-}
-
-.proc-detail-card > * {
-  position: relative;
-  z-index: 1;
+  padding: 26px;
 }
 
 .proc-detail-wide {
   grid-column: 1 / -1;
+}
+
+.proc-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.proc-detail-top .proc-flow-circle {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 0;
 }
 
 .proc-detail-meta {
