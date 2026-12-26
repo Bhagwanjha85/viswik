@@ -4488,13 +4488,40 @@ textarea.career-bw-input {
   }
 }
 
-.prod-static-card,
-.prod-static-card:hover {
+.prod-static-card {
+  position: relative;
   transform: none !important;
-  transition: none !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
   animation: none !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   opacity: 1 !important;
+}
+
+.prod-static-card:hover,
+.prod-static-card.is-expanded {
+  border-color: #E52822;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+}
+
+.prod-hover-preview {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  margin-bottom: 0;
+  transition: max-height 0.28s ease, opacity 0.25s ease, margin-bottom 0.25s ease;
+}
+
+.prod-static-card:hover .prod-hover-preview,
+.prod-static-card:focus-within .prod-hover-preview {
+  max-height: 140px;
+  opacity: 1;
+  margin-bottom: 12px;
+}
+
+.prod-static-card.is-expanded .prod-hover-preview {
+  max-height: 0;
+  opacity: 0;
+  margin-bottom: 0;
 }
 
 .prod-details-panel {

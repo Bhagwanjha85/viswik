@@ -42,7 +42,11 @@
             <span class="tag tag-accent">{{ item.sector_tag }}</span>
           </div>
 
-          <button type="button" class="btn btn-outline btn-sm js-prod-toggle" aria-expanded="false">View Details</button>
+          <div class="prod-hover-preview">
+            <p class="card-text" style="margin: 0;">{{ item.summary|striptags|truncatewords:22 }}</p>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-sm js-prod-toggle" aria-expanded="false">View Full Details</button>
 
           <div class="prod-details-panel" hidden>
             {% if item.media_items %}
@@ -101,8 +105,9 @@ document.addEventListener("DOMContentLoaded", function () {
       if (!panel) return;
       var willShow = panel.hidden;
       panel.hidden = !willShow;
+      card.classList.toggle("is-expanded", willShow);
       btn.setAttribute("aria-expanded", willShow ? "true" : "false");
-      btn.textContent = willShow ? "Hide Details" : "View Details";
+      btn.textContent = willShow ? "Hide Full Details" : "View Full Details";
     });
   });
 });
