@@ -3509,6 +3509,22 @@ textarea.career-bw-input {
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
 }
 
+/* Prevent Send Your Enquiry card from stretching with tall blank gaps */
+.enquiry-card {
+  display: block;
+  align-self: start;
+  justify-content: flex-start;
+  padding: 28px 30px;
+}
+
+.enquiry-card > .card-title {
+  margin-bottom: 10px;
+}
+
+.enquiry-card > .card-text {
+  margin-bottom: 20px;
+}
+
 .service-icon-badge {
   background: #F5F5F5;
   border-color: #E2E2E2;
