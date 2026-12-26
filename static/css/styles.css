@@ -4196,6 +4196,20 @@ textarea.career-bw-input {
   }
 }
 
+.about-photo-motion {
+  animation: aboutPhotoDrift 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes aboutPhotoDrift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1%, -0.8%, 0);
+  }
+}
+
 /* Low-opacity human & AI hands watermark inside Why Choose Viswik */
 .why-has-hand-bg {
   position: relative;
