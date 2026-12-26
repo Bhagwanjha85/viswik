@@ -1,6 +1,7 @@
 import base64
 import json
 import os
+import re
 import threading
 import time
 import urllib.parse
@@ -203,9 +204,46 @@ def about(request):
     )
 
 
+def _strip_legacy_pricing(text):
+    if not text:
+        return text
+    s = text.replace(
+        "Simple, fast, and responsive websites & software starting from INR 2,000 + hosting charges only.",
+        "Simple, fast, and responsive websites & software tailored to your business goals.",
+    )
+    s = s.replace(
+        "Starting at INR 2,000 + hosting made it easy",
+        "Transparent upfront pricing and reliable support made it easy",
+    )
+    s = s.replace(
+        "starting from INR 2,000 + hosting charges.",
+        "tailored to your workflow.",
+    )
+    s = s.replace(
+        "transparent cost starting INR 2,000 + hosting.",
+        "transparent upfront cost estimate.",
+    )
+    s = re.sub(r"\s*[•·|-]?\s*from\s*(?:₹|rs\.?|inr)\s*2,?000(?:\s*\+\s*hosting(?:\s*charges?)?(?:\s*only)?)?", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s*starting\s*(?:from|at)\s*(?:₹|rs\.?|inr)\s*2,?000(?:\s*\+\s*hosting(?:\s*charges?)?(?:\s*only)?)?", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s*(?:₹|rs\.?|inr)\s*2,?000\b", "", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s*(?:₹|rs\.?|inr)\s*200\b", "", s, flags=re.IGNORECASE)
+    return re.sub(r"\s{2,}", " ", s).strip()
+
+
 def services(request):
     try:
         service_items = list(ServiceItem.objects.all())
+        for svc in service_items:
+            changed = False
+            for field in ("badge_label", "description", "features", "tag_primary", "tag_secondary"):
+                old = getattr(svc, field, "") or ""
+                if "2,000" in old or "2000" in old or "₹200" in old or "INR 200" in old:
+                    new = _strip_legacy_pricing(old)
+                    if new != old:
+                        setattr(svc, field, new)
+                        changed = True
+            if changed:
+                svc.save(update_fields=["badge_label", "description", "features", "tag_primary", "tag_secondary"])
     except (OperationalError, ProgrammingError):
         service_items = []
     try:
