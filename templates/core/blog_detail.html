@@ -303,9 +303,18 @@
   });
 
   var tocLinks = Array.prototype.slice.call(tocNav.querySelectorAll(".blog-toc-link"));
+  var leftSticky = document.querySelector(".blog-left-sticky");
+  var lastActiveId = "";
   function setActive(id) {
+    if (id === lastActiveId) return;
+    lastActiveId = id;
     tocLinks.forEach(function (lnk) {
-      lnk.classList.toggle("is-active", lnk.getAttribute("data-target") === id);
+      var isAct = lnk.getAttribute("data-target") === id;
+      lnk.classList.toggle("is-active", isAct);
+      if (isAct && leftSticky && window.innerWidth > 900) {
+        var topDiff = lnk.offsetTop - leftSticky.clientHeight * 0.4;
+        leftSticky.scrollTop = Math.max(0, topDiff);
+      }
     });
   }
   function onScroll() {

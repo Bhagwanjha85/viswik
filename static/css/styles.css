@@ -4856,6 +4856,12 @@ color: var(--primary);
   top: 96px;
   max-height: calc(100vh - 116px);
   overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.blog-left-sticky::-webkit-scrollbar,
+.blog-right-sticky::-webkit-scrollbar {
+  display: none;
 }
 
 .blog-left-title {
@@ -4924,9 +4930,9 @@ color: var(--primary);
 
 .blog-col-main-wrap {
   min-width: 0;
-  border-left: 1px solid #E2E2E2;
-  border-right: 1px solid #E2E2E2;
-  padding: 0 36px;
+  border-left: none;
+  border-right: none;
+  padding: 0 28px;
 }
 
 .blog-col-main {
