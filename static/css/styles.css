@@ -3570,6 +3570,7 @@ color: var(--primary);
   background: linear-gradient(135deg, #242424 0%, #363636 100%);
   border-bottom: 4px solid var(--primary);
   color: #FFFFFF;
+  padding: 24px 0 26px;
 }
 
 .page-banner .breadcrumb,
@@ -3583,10 +3584,25 @@ color: var(--primary);
 
 .page-banner .page-banner-title {
   color: #FFFFFF;
+  position: relative;
+  display: inline-block;
+  border-bottom: none;
+  padding-bottom: 10px;
+  margin-bottom: 0;
+}
+
+.page-banner .page-banner-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 3.1ch;
+  height: 4px;
+  background: var(--primary);
 }
 
 .page-banner .page-banner-desc {
-  color: #F1F5F9;
+  display: none;
 }
 
 .card,
