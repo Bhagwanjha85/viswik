@@ -37,6 +37,9 @@
             {% if svc.features_list %}
               <p class="card-text mt-16">{% for f in svc.features_list %}{{ f }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
             {% endif %}
+            {% if svc.detail_slug %}
+              <a href="{% url 'service_detail' svc.detail_slug %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
+            {% endif %}
           </div>
         </article>
         {% endfor %}
@@ -52,6 +55,7 @@
           <h3 class="card-title"><span class="hl-sub">Web Development</span></h3>
           <p class="card-text">Responsive, SEO-ready websites that deliver smooth user experiences, load fast on every device, and help your business grow online.</p>
           <p class="card-text">From business websites, landing pages, and custom portals to full e-commerce stores, every build is mobile-friendly, secure, and structured for search visibility.</p>
+          <a href="{% url 'service_detail' 'web-development' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -66,6 +70,7 @@
           <h3 class="card-title"><span class="hl-sub">App Development</span></h3>
           <p class="card-text">Custom mobile apps that are fast, secure, and engaging—built to attract new users, simplify tasks, and keep customers coming back.</p>
           <p class="card-text">We build Android, iOS, and cross-platform booking, delivery, and field utility apps with smooth onboarding and app store readiness.</p>
+          <a href="{% url 'service_detail' 'app-development' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -80,6 +85,7 @@
           <h3 class="card-title"><span class="hl-sub">ERP Solutions</span></h3>
           <p class="card-text">Powerful ERP systems that simplify daily workflows, connect departments, boost team efficiency, and give you real-time business insights.</p>
           <p class="card-text">Manage inventory, billing, purchasing, HR, attendance, and role-based approvals from live multi-branch dashboards with automated reporting.</p>
+          <a href="{% url 'service_detail' 'erp-solutions' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -94,6 +100,7 @@
           <h3 class="card-title"><span class="hl-sub">CRM Solutions</span></h3>
           <p class="card-text">Smart CRM solutions that help you manage customers, automate sales follow-ups, track deal pipelines, and build stronger relationships.</p>
           <p class="card-text">Keep lead capture, pipeline stages, automated reminders, customer history, support logs, and conversion reports organized in one place.</p>
+          <a href="{% url 'service_detail' 'crm-solutions' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -108,6 +115,7 @@
           <h3 class="card-title"><span class="hl-sub">SEO</span></h3>
           <p class="card-text">Proven search engine optimization strategies to rank higher on Google, attract steady organic traffic, and grow your brand visibility.</p>
           <p class="card-text">Covers on-page, off-page, and technical audits, keyword research, local Google Business ranking, page speed, indexing, and schema setup.</p>
+          <a href="{% url 'service_detail' 'seo-growth' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -122,6 +130,7 @@
           <h3 class="card-title"><span class="hl-sub">Social Media Marketing</span></h3>
           <p class="card-text">Engaging campaigns to grow your brand voice, reach the right audience, boost trust, and turn everyday followers into loyal customers.</p>
           <p class="card-text">Includes content calendars, creatives, Instagram, Facebook, and LinkedIn campaigns, targeted ads, and clear monthly reach and lead reports.</p>
+          <a href="{% url 'service_detail' 'social-media' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -136,6 +145,7 @@
           <h3 class="card-title"><span class="hl-sub">Hardware, IoT &amp; Robotics</span></h3>
           <p class="card-text">Custom electronics, sensor networks, and automated robotics setups connected directly to live web dashboards for labs and industry.</p>
           <p class="card-text">Built around microcontroller prototyping, motor control, workflow automation rigs, sensor calibration, safety alerts, and cloud data sync.</p>
+          <a href="{% url 'service_detail' 'hardware-iot-robotics' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -150,6 +160,7 @@
           <h3 class="card-title"><span class="hl-sub">Student &amp; Patent-Ready R&amp;D</span></h3>
           <p class="card-text">Structured software and hardware proof-of-concept builds with clear documentation, diagrams, and walkthroughs for academic and research teams.</p>
           <p class="card-text">Ideal for final-year and patent-ready PoCs with architecture diagrams, IP-safe workflows, complete source code, and guided demo prep.</p>
+          <a href="{% url 'service_detail' 'student-patent-rd' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -164,6 +175,7 @@
           <h3 class="card-title"><span class="hl-sub">Maintenance &amp; Support</span></h3>
           <p class="card-text">Reliable ongoing support after launch—keeping your websites, software, ERP, CRM, and connected devices fast, updated, and secure.</p>
           <p class="card-text">Includes regular updates, backups, security checks, bug fixes, feature upgrades, hosting help, database tuning, and hardware recalibration.</p>
+          <a href="{% url 'service_detail' 'maintenance-support' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -178,6 +190,7 @@
           <h3 class="card-title"><span class="hl-sub">UI/UX Design</span></h3>
           <p class="card-text">Clean, intuitive interfaces designed around how real people browse, tap, and get things done—making your website or app effortless to use.</p>
           <p class="card-text">Covers wireframes, interactive Figma prototypes, responsive design systems, user-flow mapping, and conversion-focused visual layouts.</p>
+          <a href="{% url 'service_detail' 'ui-ux-design' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
 
@@ -192,6 +205,7 @@
           <h3 class="card-title"><span class="hl-sub">Project Management</span></h3>
           <p class="card-text">Structured end-to-end delivery that keeps scope, timelines, teams, and budgets aligned—so every project ships smoothly and on schedule.</p>
           <p class="card-text">Includes roadmap planning, milestone tracking, clear progress updates, risk coordination, QA sign-offs, and smooth final handover.</p>
+          <a href="{% url 'service_detail' 'project-management' %}" class="home-svc-link" style="display: inline-block; margin-top: 12px;">View Details &rarr;</a>
         </div>
       </article>
       {% endif %}

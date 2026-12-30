@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ service.title }} | Viswik Services{% endblock %}
+{% block meta_description %}{{ service.tagline }}{% endblock %}
+
+{% block content %}
+<section class="page-banner">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{% url 'home' %}">Home</a> / <a href="{% url 'services' %}">Services</a> / {{ service.title }}
+    </div>
+    <h1 class="page-banner-title">{{ service.title }}</h1>
+    <p class="page-banner-desc">{{ service.tagline }}</p>
+  </div>
+</section>
+
+<section class="section section-white">
+  <div class="container">
+    <div class="svc-detail-top">
+      <div class="svc-detail-copy">
+        <span class="seq-num">{{ service.eyebrow }}</span>
+        <h2 class="section-title mt-8">{{ service.title }}</h2>
+        <span class="red-bar" aria-hidden="true"></span>
+        {% for para in service.overview %}
+          <p class="card-text" style="font-size: 1.02rem; line-height: 1.8; margin-bottom: 16px;">{{ para }}</p>
+        {% endfor %}
+        <div class="btn-group mt-24">
+          <a href="{% url 'contact' %}" class="btn btn-primary">Request a Quote</a>
+          <button type="button" class="btn btn-outline js-open-meeting">Schedule a Meeting</button>
+        </div>
+      </div>
+
+      <div class="svc-detail-media">
+        <img src="{% static service.image %}" alt="{{ service.title }}" loading="lazy">
+      </div>
+    </div>
+
+    <div class="svc-detail-boxes mt-32">
+      <div class="card svc-detail-box">
+        <h3 class="card-title">What's Included</h3>
+        <span class="red-bar" aria-hidden="true" style="margin: 10px 0 16px;"></span>
+        <ul class="svc-detail-list">
+          {% for item in service.deliverables %}
+            <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="card svc-detail-box">
+        <h3 class="card-title">Ideal For</h3>
+        <span class="red-bar" aria-hidden="true" style="margin: 10px 0 16px;"></span>
+        <div class="svc-ideal-tags">
+          {% for sector in service.ideal_for %}
+            <span class="svc-ideal-pill">{{ sector }}</span>
+          {% endfor %}
+        </div>
+        <p class="card-text mt-24">Every engagement follows our clear 5-step process—Understand, Plan, Develop &amp; Test, Deploy, and Maintenance.</p>
+        <a href="{% url 'services' %}#process" class="home-svc-link" style="display: inline-block; margin-top: 8px;">View Our Process &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-offwhite">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Explore Other Services</h2>
+      <span class="red-bar" aria-hidden="true"></span>
+    </div>
+    <div class="svc-other-grid">
+      {% for other in other_services %}
+        <a href="{% url 'service_detail' other.slug %}" class="svc-other-card">
+          <span class="seq-num">{{ other.eyebrow }}</span>
+          <h3 class="svc-other-title">{{ other.title }}</h3>
+          <p class="svc-other-desc">{{ other.tagline }}</p>
+          <span class="home-svc-link">View Details &rarr;</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-black-band">
+  <div class="container">
+    <h2 class="home-black-title">Ready to Start Your {{ service.short_title }} Project?</h2>
+    <p class="home-black-text">Share your requirements and our team will prepare a clear roadmap and timeline tailored to your goals.</p>
+    <div class="home-black-actions">
+      <a href="{% url 'contact' %}" class="home-black-cta">Contact Us Today</a>
+      <a href="{% url 'services' %}" class="home-black-link">All Services &rarr;</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

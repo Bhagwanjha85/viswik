@@ -14,6 +14,7 @@ from django.views.decorators.http import require_POST
 
 from .chatbot_kb import get_chatbot_reply
 from .forms import ContactInquiryForm, QuickHomeInquiryForm
+from .services_catalog import SERVICES_BY_SLUG, SERVICES_CATALOG, match_service_slug
 from .models import (
     AboutContent,
     BlogPost,
@@ -251,6 +252,7 @@ def services(request):
                         changed = True
             if changed:
                 svc.save(update_fields=["badge_label", "description", "features", "tag_primary", "tag_secondary"])
+            svc.detail_slug = match_service_slug(svc.title)
     except (OperationalError, ProgrammingError):
         service_items = []
     try:
@@ -264,6 +266,22 @@ def services(request):
             "active_page": "services",
             "service_items": service_items,
             "project_stages": project_stages,
+        },
+    )
+
+
+def service_detail(request, slug):
+    service = SERVICES_BY_SLUG.get(slug)
+    if not service:
+        raise Http404("Service not found")
+    other_services = [s for s in SERVICES_CATALOG if s["slug"] != slug][:3]
+    return render(
+        request,
+        "core/service_detail.html",
+        {
+            "active_page": "services",
+            "service": service,
+            "other_services": other_services,
         },
     )
 
