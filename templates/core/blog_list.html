@@ -53,9 +53,17 @@
     {% endif %}
 
     {% if posts %}
-      <div class="blog-list-grid">
+      <div class="blog-row-controls">
+        <span class="blog-row-count">Showing {{ posts|length }} article{{ posts|length|pluralize }}</span>
+        <div class="blog-row-arrows">
+          <button id="blogRowPrev" type="button" class="blog-row-arrow" aria-label="Scroll blogs left">&lsaquo;</button>
+          <button id="blogRowNext" type="button" class="blog-row-arrow" aria-label="Scroll blogs right">&rsaquo;</button>
+        </div>
+      </div>
+
+      <div id="blogListTrack" class="blog-list-grid">
         {% for p in posts %}
-        <article class="blog-list-item">
+        <article class="blog-list-item{% if forloop.counter > 6 %} is-extra-hidden{% endif %}">
           <a href="{% url 'blog_detail' p.slug %}" class="blog-list-thumb">
             <img src="{{ p.display_image }}" alt="{{ p.title }}" loading="lazy">
           </a>
@@ -76,6 +84,12 @@
         </article>
         {% endfor %}
       </div>
+
+      {% if posts|length > 6 %}
+      <div class="blog-showmore-wrap">
+        <button id="blogShowMoreBtn" type="button" class="blog-showmore-btn">Show More Blogs</button>
+      </div>
+      {% endif %}
     {% else %}
       <div class="blog-empty-box">
         <h2 class="blog-empty-title">No matching blog posts found</h2>
@@ -85,4 +99,35 @@
     {% endif %}
   </div>
 </section>
+
+<script>
+(function () {
+  var track = document.getElementById("blogListTrack");
+  var prevBtn = document.getElementById("blogRowPrev");
+  var nextBtn = document.getElementById("blogRowNext");
+  var showMoreBtn = document.getElementById("blogShowMoreBtn");
+
+  if (prevBtn && track) {
+    prevBtn.addEventListener("click", function () {
+      track.scrollBy({ left: -300, behavior: "auto" });
+    });
+  }
+  if (nextBtn && track) {
+    nextBtn.addEventListener("click", function () {
+      track.scrollBy({ left: 300, behavior: "auto" });
+    });
+  }
+  if (showMoreBtn && track) {
+    showMoreBtn.addEventListener("click", function () {
+      var hidden = track.querySelectorAll(".blog-list-item.is-extra-hidden");
+      hidden.forEach(function (el, idx) {
+        if (idx < 6) el.classList.remove("is-extra-hidden");
+      });
+      if (track.querySelectorAll(".blog-list-item.is-extra-hidden").length === 0) {
+        showMoreBtn.style.display = "none";
+      }
+    });
+  }
+})();
+</script>
 {% endblock %}

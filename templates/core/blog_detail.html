@@ -14,11 +14,26 @@
   </div>
 </section>
 
+<!-- Mobile Floating Icon to open Column 1 (Currently Reading) -->
+<button id="blogTocFab" type="button" class="blog-toc-fab" aria-label="Open article sections" title="Article Sections">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <line x1="4" y1="6" x2="20" y2="6"></line>
+    <line x1="4" y1="12" x2="14" y2="12"></line>
+    <line x1="4" y1="18" x2="18" y2="18"></line>
+  </svg>
+</button>
+
+<div id="blogTocBackdrop" class="blog-toc-backdrop" hidden></div>
+
 <section class="blog-detail-section">
-  <div class="container blog-3col-grid">
-    <!-- Column 1: Sticky Blog Title, Subtitle & Live Scroll Status -->
-    <aside class="blog-col-left" aria-label="Article status and sections">
+  <div class="container blog-detail-container blog-3col-grid">
+    <!-- Column 1: Fixed Blog Title, Author & Live Scroll Status (Drawer on small screens) -->
+    <aside id="blogColLeft" class="blog-col-left" aria-label="Article status and sections">
       <div class="blog-left-sticky">
+        <div class="blog-drawer-head">
+          <span class="blog-status-heading" style="margin: 0; border: none; padding: 0;">Article Overview</span>
+          <button id="blogTocClose" type="button" class="blog-drawer-close" aria-label="Close sections">&times;</button>
+        </div>
         <div class="blog-meta-line">{{ post.category }}</div>
         <h2 class="blog-left-title">{{ post.title }}</h2>
         <p class="blog-left-sub">
@@ -39,67 +54,86 @@
       </div>
     </aside>
 
-    <!-- Column 2: Main Blog Article Content -->
-    <article class="blog-col-main" id="blogArticleBody">
-      {% if messages %}
-        {% for msg in messages %}
-          <div class="blog-flash {% if 'error' in msg.tags %}is-error{% endif %}">{{ msg }}</div>
-        {% endfor %}
-      {% endif %}
-
-      <header id="blog-overview" class="blog-article-section">
-        <div class="blog-meta-line">
-          {{ post.category }} &bull; {{ post.created_at|date:"F d, Y" }} &bull; By {{ post.author|default:"Viswik Team" }}
-        </div>
-        {% if post.excerpt %}
-          <p class="blog-main-excerpt">{{ post.excerpt }}</p>
+    <!-- Column 2: Main Blog Article Content (Wider on big screens) -->
+    <div class="blog-col-main-wrap">
+      <article class="blog-col-main" id="blogArticleBody">
+        {% if messages %}
+          {% for msg in messages %}
+            <div class="blog-flash {% if 'error' in msg.tags %}is-error{% endif %}">{{ msg }}</div>
+          {% endfor %}
         {% endif %}
-        {% if post.tags_list %}
-          <div class="blog-card-tags" style="margin-bottom: 18px;">
-            {% for tg in post.tags_list %}
-              <a href="{% url 'blog_list' %}?tag={{ tg|urlencode }}" class="blog-tag-small">{{ tg }}</a>
+
+        <header id="blog-overview" class="blog-article-section">
+          <div class="blog-meta-line">
+            {{ post.category }} &bull; {{ post.created_at|date:"F d, Y" }} &bull; By {{ post.author|default:"Viswik Team" }}
+          </div>
+          {% if post.excerpt %}
+            <p class="blog-main-excerpt">{{ post.excerpt }}</p>
+          {% endif %}
+          {% if post.tags_list %}
+            <div class="blog-card-tags" style="margin-bottom: 18px;">
+              {% for tg in post.tags_list %}
+                <a href="{% url 'blog_list' %}?tag={{ tg|urlencode }}" class="blog-tag-small">{{ tg }}</a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </header>
+
+        {% if post.image_url or post.image_file or post.image_data_uri %}
+        <div class="blog-cover-wrap">
+          <img src="{{ post.display_image }}" alt="{{ post.title }}" class="blog-cover-img">
+        </div>
+        {% endif %}
+
+        <div id="blogContentFlow" class="blog-content-body">
+          {{ rendered_content }}
+        </div>
+
+        <!-- Like Button Bar -->
+        <div class="blog-engage-bar">
+          <button id="blogLikeBtn" type="button" class="blog-like-btn {% if liked_by_me %}is-liked{% endif %}"
+            data-url="{% url 'blog_like' post.slug %}" aria-pressed="{% if liked_by_me %}true{% else %}false{% endif %}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="{% if liked_by_me %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+            </svg>
+            <span id="blogLikeLabel">{% if liked_by_me %}Liked{% else %}Like{% endif %}</span>
+            (<span id="blogLikeCount">{{ post.likes_count }}</span>)
+          </button>
+          <a href="#blog-feedback" class="blog-back-link blog-fb-jump">Leave Feedback ({{ feedback_count }})</a>
+        </div>
+
+        {% if post.links_list %}
+        <section id="blog-links" class="blog-links-block blog-article-section">
+          <h2 class="blog-links-title">More Links &amp; Resources</h2>
+          <ul class="blog-links-list">
+            {% for lnk in post.links_list %}
+              <li>
+                <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer">{{ lnk.label }} &rarr;</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+      </article>
+
+      <!-- Mobile Suggested Blogs slot (rendered between Like and Feedback on small screens) -->
+      <div class="blog-suggested-mobile-wrap">
+        <div class="blog-status-heading">Suggested Blogs</div>
+        {% if suggested_posts %}
+          <div class="blog-suggested-list">
+            {% for sp in suggested_posts %}
+            <a href="{% url 'blog_detail' sp.slug %}" class="blog-suggested-item">
+              <div class="blog-meta-line">{{ sp.category }} &bull; {{ sp.created_at|date:"M d, Y" }}</div>
+              <div class="blog-suggested-title">{{ sp.title }}</div>
+            </a>
             {% endfor %}
           </div>
+        {% else %}
+          <p class="blog-left-sub">More articles will appear here as they are published.</p>
         {% endif %}
-      </header>
-
-      {% if post.image_url or post.image_file or post.image_data_uri %}
-      <div class="blog-cover-wrap">
-        <img src="{{ post.display_image }}" alt="{{ post.title }}" class="blog-cover-img">
-      </div>
-      {% endif %}
-
-      <div id="blogContentFlow" class="blog-content-body">
-        {{ rendered_content }}
       </div>
 
-      <!-- Like Action Bar -->
-      <div class="blog-engage-bar">
-        <button id="blogLikeBtn" type="button" class="blog-like-btn {% if liked_by_me %}is-liked{% endif %}"
-          data-url="{% url 'blog_like' post.slug %}" aria-pressed="{% if liked_by_me %}true{% else %}false{% endif %}">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="{% if liked_by_me %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
-          </svg>
-          <span id="blogLikeLabel">{% if liked_by_me %}Liked{% else %}Like{% endif %}</span>
-          (<span id="blogLikeCount">{{ post.likes_count }}</span>)
-        </button>
-        <a href="#blog-feedback" class="blog-back-link">Leave Feedback ({{ feedback_count }})</a>
-      </div>
-
-      {% if post.links_list %}
-      <section id="blog-links" class="blog-links-block blog-article-section">
-        <h2 class="blog-links-title">More Links &amp; Resources</h2>
-        <ul class="blog-links-list">
-          {% for lnk in post.links_list %}
-            <li>
-              <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer">{{ lnk.label }} &rarr;</a>
-            </li>
-          {% endfor %}
-        </ul>
-      </section>
-      {% endif %}
-
-      <!-- Reader Feedback Section (Above Footer) -->
+      <!-- Reader Feedback Section (Below Suggested on mobile, below article on desktop) -->
       <section id="blog-feedback" class="blog-feedback-block blog-article-section">
         <div class="blog-feedback-head">
           <h2 class="blog-links-title">Reader Feedback</h2>
@@ -152,9 +186,9 @@
           {% endfor %}
         </div>
       </section>
-    </article>
+    </div>
 
-    <!-- Column 3: Relevant & Suggested Blogs -->
+    <!-- Column 3: Compact Suggested Blogs (Desktop only) -->
     <aside class="blog-col-right" aria-label="Suggested blog posts">
       <div class="blog-right-sticky">
         <div class="blog-status-heading">Suggested Blogs</div>
@@ -177,6 +211,26 @@
 
 <script>
 (function () {
+  // Mobile Column 1 Drawer Toggle
+  var fab = document.getElementById("blogTocFab");
+  var leftCol = document.getElementById("blogColLeft");
+  var closeBtn = document.getElementById("blogTocClose");
+  var backdrop = document.getElementById("blogTocBackdrop");
+
+  function openDrawer() {
+    if (!leftCol || !backdrop) return;
+    leftCol.classList.add("is-drawer-open");
+    backdrop.hidden = false;
+  }
+  function closeDrawer() {
+    if (!leftCol || !backdrop) return;
+    leftCol.classList.remove("is-drawer-open");
+    backdrop.hidden = true;
+  }
+  if (fab) fab.addEventListener("click", openDrawer);
+  if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+  if (backdrop) backdrop.addEventListener("click", closeDrawer);
+
   // Like button toggle
   var likeBtn = document.getElementById("blogLikeBtn");
   if (likeBtn) {
@@ -244,6 +298,7 @@
     a.className = "blog-toc-link" + (idx === 0 ? " is-active" : "");
     a.setAttribute("data-target", sec.id);
     a.textContent = sec.label;
+    a.addEventListener("click", closeDrawer);
     tocNav.appendChild(a);
   });
 
