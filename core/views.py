@@ -516,9 +516,38 @@ def healthz(request):
     return HttpResponse("ok", content_type="text/plain")
 
 
+def blog_list(request):
+    try:
+        posts = list(BlogPost.objects.defer("image_data_uri"))
+    except (OperationalError, ProgrammingError):
+        posts = []
+    return render(
+        request,
+        "core/blog_list.html",
+        {
+            "active_page": "blog",
+            "posts": posts,
+        },
+    )
+
+
 def blog_detail(request, slug):
     post = get_object_or_404(BlogPost, slug=slug)
-    return render(request, "core/blog_detail.html", {"active_page": "home", "post": post})
+    try:
+        suggested = list(
+            BlogPost.objects.exclude(pk=post.pk).defer("image_data_uri")[:6]
+        )
+    except (OperationalError, ProgrammingError):
+        suggested = []
+    return render(
+        request,
+        "core/blog_detail.html",
+        {
+            "active_page": "blog",
+            "post": post,
+            "suggested_posts": suggested,
+        },
+    )
 
 
 def blog_image_view(request, pk):

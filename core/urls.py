@@ -5,6 +5,7 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("healthz/", views.healthz, name="healthz"),
     path("media-asset/<int:pk>/", views.media_asset_view, name="media_asset"),
+    path("blog/", views.blog_list, name="blog_list"),
     path("blog-image/<int:pk>/", views.blog_image_view, name="blog_image"),
     path("blog/<slug:slug>/", views.blog_detail, name="blog_detail"),
     path("about/", views.about, name="about"),

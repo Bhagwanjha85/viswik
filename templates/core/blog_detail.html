@@ -1,48 +1,166 @@
 {% extends "base.html" %}
 {% load format_text %}
 
-{% block title %}{{ post.title }} | Viswik{% endblock %}
+{% block title %}{{ post.title }} | Viswik Blog{% endblock %}
+{% block meta_description %}{{ post.excerpt|default:post.title }}{% endblock %}
 
 {% block content %}
-<section class="page-banner">
+<section class="blog-top-strip">
   <div class="container">
-    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / Latest @ Viswik / {{ post.category }}</div>
-    <h1 class="page-banner-title">{{ post.title }}</h1>
-    <p class="page-banner-desc">{{ post.category }} &bull; {{ post.created_at|date:"F d, Y" }}</p>
-  </div>
-</section>
-
-<section class="section section-white">
-  <div class="container" style="max-width: 860px;">
-    {% if post.image_url or post.image_file or post.image_data_uri %}
-    <div style="margin-bottom: 28px; border-radius: 14px; overflow: hidden; border: 1px solid #E2E2E2;">
-      <img src="{{ post.display_image }}" alt="{{ post.title }}" style="width: 100%; max-height: 460px; object-fit: cover; display: block;">
-    </div>
-    {% endif %}
-
-    {% if post.excerpt %}
-      <p style="font-size: 1.12rem; font-weight: 600; color: #2F2F2F; line-height: 1.65; margin-bottom: 20px;">{{ post.excerpt }}</p>
-    {% endif %}
-
-    <div class="reading-content" style="font-size: 1rem; line-height: 1.8; color: #333333;">
-      {{ post.content|simple_format }}
-    </div>
-
-    {% if post.links_list %}
-    <div class="card mt-32" style="background: #F5F5F5;">
-      <h2 class="card-title" style="margin-bottom: 12px;">More Links &amp; Resources</h2>
-      <ul class="clean-list">
-        {% for lnk in post.links_list %}
-          <li><a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer" style="color: #E52822; font-weight: 700; text-decoration: underline;">{{ lnk.label }} &rarr;</a></li>
-        {% endfor %}
-      </ul>
-    </div>
-    {% endif %}
-
-    <div class="btn-group mt-32">
-      <a href="{% url 'home' %}" class="btn btn-outline">&larr; Back to Home</a>
-      <a href="{% url 'contact' %}" class="btn btn-primary">Discuss a Project</a>
+    <div class="blog-strip-crumb">
+      <a href="{% url 'home' %}">Home</a> / <a href="{% url 'blog_list' %}">Blog</a> / {{ post.category }}
     </div>
   </div>
 </section>
+
+<section class="blog-detail-section">
+  <div class="container blog-3col-grid">
+    <!-- Column 1: Sticky Blog Title, Subtitle & Live Scroll Status -->
+    <aside class="blog-col-left" aria-label="Article status and sections">
+      <div class="blog-left-sticky">
+        <div class="blog-meta-line">{{ post.category }}</div>
+        <h2 class="blog-left-title">{{ post.title }}</h2>
+        {% if post.excerpt %}
+          <p class="blog-left-sub">{{ post.excerpt|truncatewords:22 }}</p>
+        {% else %}
+          <p class="blog-left-sub">Published {{ post.created_at|date:"F d, Y" }}</p>
+        {% endif %}
+
+        <div class="blog-status-heading">Currently Reading</div>
+        <nav id="blogTocNav" class="blog-toc-nav" aria-label="Blog sections">
+          <a href="#blog-overview" class="blog-toc-link is-active" data-target="blog-overview">Overview</a>
+          {% if post.links_list %}
+            <a href="#blog-links" class="blog-toc-link" data-target="blog-links">More Links &amp; Resources</a>
+          {% endif %}
+        </nav>
+
+        <a href="{% url 'blog_list' %}" class="blog-back-link">&larr; All Blog Posts</a>
+      </div>
+    </aside>
+
+    <!-- Column 2: Main Blog Article Content -->
+    <article class="blog-col-main" id="blogArticleBody">
+      <header id="blog-overview" class="blog-article-section">
+        <div class="blog-meta-line">{{ post.category }} &bull; {{ post.created_at|date:"F d, Y" }}</div>
+        <h1 class="blog-main-title">{{ post.title }}</h1>
+        {% if post.excerpt %}
+          <p class="blog-main-excerpt">{{ post.excerpt }}</p>
+        {% endif %}
+      </header>
+
+      {% if post.image_url or post.image_file or post.image_data_uri %}
+      <div class="blog-cover-wrap">
+        <img src="{{ post.display_image }}" alt="{{ post.title }}" class="blog-cover-img">
+      </div>
+      {% endif %}
+
+      <div id="blogContentFlow" class="blog-content-body">
+        {{ post.content|simple_format }}
+      </div>
+
+      {% if post.links_list %}
+      <section id="blog-links" class="blog-links-block blog-article-section">
+        <h2 class="blog-links-title">More Links &amp; Resources</h2>
+        <ul class="blog-links-list">
+          {% for lnk in post.links_list %}
+            <li>
+              <a href="{{ lnk.url }}" target="_blank" rel="noopener noreferrer">{{ lnk.label }} &rarr;</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+    </article>
+
+    <!-- Column 3: Relevant & Suggested Blogs -->
+    <aside class="blog-col-right" aria-label="Suggested blog posts">
+      <div class="blog-right-sticky">
+        <div class="blog-status-heading">Suggested Blogs</div>
+        {% if suggested_posts %}
+          <div class="blog-suggested-list">
+            {% for sp in suggested_posts %}
+            <a href="{% url 'blog_detail' sp.slug %}" class="blog-suggested-item">
+              <div class="blog-meta-line">{{ sp.category }} &bull; {{ sp.created_at|date:"M d, Y" }}</div>
+              <div class="blog-suggested-title">{{ sp.title }}</div>
+            </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="blog-left-sub">More articles will appear here as they are published.</p>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+</section>
+
+<script>
+(function () {
+  var content = document.getElementById("blogContentFlow");
+  var tocNav = document.getElementById("blogTocNav");
+  if (!content || !tocNav) return;
+
+  var sections = [];
+  var overview = document.getElementById("blog-overview");
+  if (overview) sections.push({ id: "blog-overview", label: "Overview", el: overview });
+
+  var headings = content.querySelectorAll("h2, h3, h4");
+  if (headings.length > 0) {
+    headings.forEach(function (h, i) {
+      var id = "blog-sec-" + (i + 1);
+      h.id = id;
+      h.classList.add("blog-article-section");
+      sections.push({ id: id, label: h.textContent.trim(), el: h });
+    });
+  } else {
+    var paras = content.querySelectorAll("p");
+    paras.forEach(function (p, i) {
+      var text = (p.textContent || "").trim();
+      if (!text) return;
+      var id = "blog-sec-" + (i + 1);
+      p.id = id;
+      p.classList.add("blog-article-section");
+      var words = text.split(/\s+/).slice(0, 5).join(" ");
+      var label = words + (text.split(/\s+/).length > 5 ? "..." : "");
+      sections.push({ id: id, label: label, el: p });
+    });
+  }
+
+  var linksBlock = document.getElementById("blog-links");
+  if (linksBlock) sections.push({ id: "blog-links", label: "More Links & Resources", el: linksBlock });
+
+  tocNav.innerHTML = "";
+  sections.forEach(function (sec, idx) {
+    var a = document.createElement("a");
+    a.href = "#" + sec.id;
+    a.className = "blog-toc-link" + (idx === 0 ? " is-active" : "");
+    a.setAttribute("data-target", sec.id);
+    a.textContent = sec.label;
+    tocNav.appendChild(a);
+  });
+
+  var tocLinks = Array.prototype.slice.call(tocNav.querySelectorAll(".blog-toc-link"));
+
+  function setActive(id) {
+    tocLinks.forEach(function (lnk) {
+      lnk.classList.toggle("is-active", lnk.getAttribute("data-target") === id);
+    });
+  }
+
+  function onScroll() {
+    var triggerY = window.scrollY + 150;
+    var activeId = sections.length ? sections[0].id : "";
+    for (var i = 0; i < sections.length; i++) {
+      var rect = sections[i].el.getBoundingClientRect();
+      var top = rect.top + window.scrollY;
+      if (top <= triggerY) {
+        activeId = sections[i].id;
+      }
+    }
+    if (activeId) setActive(activeId);
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+</script>
 {% endblock %}

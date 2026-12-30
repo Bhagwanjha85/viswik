@@ -66,6 +66,7 @@
           <a href="{% url 'about' %}" class="nav-link {% if active_page == 'about' %}active{% endif %}" {% if active_page == 'about' %}aria-current="page"{% endif %}>About</a>
           <a href="{% url 'services' %}" class="nav-link {% if active_page == 'services' %}active{% endif %}" {% if active_page == 'services' %}aria-current="page"{% endif %}>Services</a>
           <a href="{% url 'portfolio' %}" class="nav-link {% if active_page == 'portfolio' %}active{% endif %}" {% if active_page == 'portfolio' %}aria-current="page"{% endif %}>Product</a>
+          <a href="{% url 'blog_list' %}" class="nav-link {% if active_page == 'blog' %}active{% endif %}" {% if active_page == 'blog' %}aria-current="page"{% endif %}>Blog</a>
           <a href="{% url 'contact' %}" class="nav-link {% if active_page == 'contact' %}active{% endif %}" {% if active_page == 'contact' %}aria-current="page"{% endif %}>Contact</a>
         </nav>
       </div>
@@ -125,7 +126,8 @@
           <ul class="footer-links">
             <li><a href="{% url 'home' %}">Home</a></li>
             <li><a href="{% url 'about' %}">About Us</a></li>
-            <li><a href="{% url 'portfolio' %}">Portfolio</a></li>
+            <li><a href="{% url 'portfolio' %}">Product</a></li>
+            <li><a href="{% url 'blog_list' %}">Blog</a></li>
             <li><a href="{% url 'careers' %}">Careers</a></li>
             <li><a href="{% url 'terms' %}">Terms &amp; Conditions</a></li>
             <li><a href="{% url 'privacy' %}">Privacy Policy</a></li>
