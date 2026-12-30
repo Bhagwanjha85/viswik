@@ -4847,7 +4847,7 @@ color: var(--primary);
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr) 200px;
   gap: 28px;
-  align-items: start;
+  align-items: stretch;
 }
 
 .blog-left-sticky,
