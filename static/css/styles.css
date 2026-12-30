@@ -4485,6 +4485,240 @@ color: var(--primary);
   z-index: 1;
 }
 
+/* Blog Toolbar, Tags, Likes & Feedback (Flat Theme-Only) */
+.blog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #E2E2E2;
+}
+
+.blog-search-group {
+  display: flex;
+  flex: 1 1 320px;
+  max-width: 520px;
+}
+
+.blog-input,
+.blog-select {
+  border: 1px solid #C8C8C8;
+  border-radius: 1px;
+  background: #FFFFFF;
+  color: #000000;
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 9px 12px;
+  width: 100%;
+}
+
+.blog-input:focus,
+.blog-select:focus {
+  outline: none;
+  border-color: #2F2F2F;
+}
+
+.blog-search-btn {
+  border: 1px solid #E52822;
+  background: #E52822;
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 1px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.blog-search-btn:hover {
+  background: #C81E1A;
+  border-color: #C81E1A;
+}
+
+.blog-select-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.blog-select-group .blog-select {
+  width: auto;
+  min-width: 150px;
+}
+
+.blog-reset-link {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #2F2F2F;
+  text-decoration: underline;
+}
+
+.blog-tags-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.blog-tags-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #2F2F2F;
+}
+
+.blog-tag-item,
+.blog-tag-small {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #000000;
+  background: #F5F5F5;
+  border: 1px solid #E2E2E2;
+  border-radius: 2px;
+  text-decoration: none;
+}
+
+.blog-tag-item.is-active,
+.blog-tag-item:hover,
+.blog-tag-small:hover {
+  background: #2F2F2F;
+  border-color: #2F2F2F;
+  color: #FFFFFF;
+}
+
+.blog-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.blog-author-line {
+  font-size: 0.84rem;
+  color: #2F2F2F;
+  margin-bottom: 8px;
+}
+
+.blog-engage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 16px 0;
+  border-top: 1px solid #E2E2E2;
+  border-bottom: 1px solid #E2E2E2;
+}
+
+.blog-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #2F2F2F;
+  border-radius: 2px;
+  background: #FFFFFF;
+  color: #2F2F2F;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.blog-like-btn.is-liked,
+.blog-like-btn:hover {
+  background: #E52822;
+  border-color: #E52822;
+  color: #FFFFFF;
+}
+
+.blog-content-body blockquote {
+  margin: 18px 0;
+  padding: 10px 16px;
+  border-left: 3px solid #E52822;
+  background: #F5F5F5;
+  color: #000000;
+}
+
+.blog-feedback-block {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid #2F2F2F;
+}
+
+.blog-feedback-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.blog-rating-summary {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #E52822;
+}
+
+.blog-fb-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.blog-fb-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #2F2F2F;
+  margin-bottom: 4px;
+}
+
+.blog-fb-list {
+  margin-top: 22px;
+}
+
+.blog-fb-item {
+  padding: 14px 0;
+  border-bottom: 1px solid #E2E2E2;
+}
+
+.blog-fb-comment {
+  margin: 6px 0 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #000000;
+}
+
+.blog-flash {
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  background: #F5F5F5;
+  border-left: 3px solid #2F2F2F;
+  color: #000000;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.blog-flash.is-error {
+  border-left-color: #E52822;
+}
+
+@media (max-width: 768px) {
+  .blog-fb-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Blog List & 3-Column Blog Detail (Flat, Theme-Only, Zero Animations) */
 .blog-top-strip {
   background: #F5F5F5;

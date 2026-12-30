@@ -8,8 +8,10 @@ import urllib.parse
 import urllib.request
 from django.contrib import messages
 from django.db import OperationalError, ProgrammingError
+from django.db.models import Avg, F, Q
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.safestring import mark_safe
 from django.views.decorators.http import require_POST
 
 from .chatbot_kb import get_chatbot_reply
@@ -17,6 +19,7 @@ from .forms import ContactInquiryForm, QuickHomeInquiryForm
 from .services_catalog import SERVICES_BY_SLUG, SERVICES_CATALOG, match_service_slug
 from .models import (
     AboutContent,
+    BlogFeedback,
     BlogPost,
     CareerApplication,
     ContactInquiry,
@@ -516,17 +519,142 @@ def healthz(request):
     return HttpResponse("ok", content_type="text/plain")
 
 
+from html.parser import HTMLParser
+
+
+_ALLOWED_BLOG_TAGS = {
+    "p", "br", "b", "strong", "i", "em", "u", "s",
+    "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "a", "div", "span",
+}
+_VOID_BLOG_TAGS = {"br"}
+
+
+class _BlogHTMLSanitizer(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.parts = []
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag, attrs):
+        t = tag.lower()
+        if t in ("script", "style"):
+            self.skip_depth += 1
+            return
+        if self.skip_depth or t not in _ALLOWED_BLOG_TAGS:
+            return
+        safe_attrs = []
+        if t == "a":
+            href = ""
+            for k, v in attrs:
+                if k.lower() == "href" and v:
+                    vv = v.strip()
+                    if vv.startswith(("http://", "https://", "mailto:", "/")):
+                        href = vv
+            if href:
+                safe_attrs.append(f'href="{href}"')
+                if href.startswith(("http://", "https://")):
+                    safe_attrs.append('target="_blank"')
+                    safe_attrs.append('rel="noopener noreferrer"')
+        attr_str = (" " + " ".join(safe_attrs)) if safe_attrs else ""
+        self.parts.append(f"<{t}{attr_str}>")
+
+    def handle_endtag(self, tag):
+        t = tag.lower()
+        if t in ("script", "style"):
+            self.skip_depth = max(0, self.skip_depth - 1)
+            return
+        if self.skip_depth or t not in _ALLOWED_BLOG_TAGS or t in _VOID_BLOG_TAGS:
+            return
+        self.parts.append(f"</{t}>")
+
+    def handle_data(self, data):
+        if self.skip_depth:
+            return
+        self.parts.append(data.replace("<", "&lt;").replace(">", "&gt;"))
+
+    def handle_entityref(self, name):
+        if not self.skip_depth:
+            self.parts.append(f"&{name};")
+
+    def handle_charref(self, name):
+        if not self.skip_depth:
+            self.parts.append(f"&#{name};")
+
+
+def _render_blog_content(raw):
+    text = (raw or "").strip()
+    if not text:
+        return ""
+    if re.search(r"<(p|br|b|strong|i|em|u|h2|h3|h4|ul|ol|li|blockquote|a|div|span)\b", text, re.I):
+        parser = _BlogHTMLSanitizer()
+        parser.feed(text)
+        parser.close()
+        return mark_safe("".join(parser.parts))
+    # Plain text fallback: convert paragraphs cleanly
+    from django.utils.html import escape
+    paras = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
+    return mark_safe("".join(f"<p>{escape(p).replace(chr(10), '<br>')}</p>" for p in paras))
+
+
 def blog_list(request):
+    q = (request.GET.get("q") or "").strip()
+    category = (request.GET.get("category") or "").strip()
+    tag = (request.GET.get("tag") or "").strip()
+    sort = (request.GET.get("sort") or "newest").strip().lower()
+
+    categories = []
+    all_tags = []
+    posts = []
     try:
-        posts = list(BlogPost.objects.defer("image_data_uri"))
+        base_qs = BlogPost.objects.defer("image_data_uri")
+        categories = sorted({c for c in base_qs.values_list("category", flat=True) if c})
+        tag_set = set()
+        for tstr in base_qs.values_list("tags", flat=True):
+            for t in (tstr or "").split(","):
+                tt = t.strip()
+                if tt:
+                    tag_set.add(tt)
+        all_tags = sorted(tag_set, key=str.lower)
+
+        qs = base_qs
+        if q:
+            qs = qs.filter(
+                Q(title__icontains=q)
+                | Q(excerpt__icontains=q)
+                | Q(content__icontains=q)
+                | Q(author__icontains=q)
+                | Q(tags__icontains=q)
+            )
+        if category:
+            qs = qs.filter(category__iexact=category)
+        if tag:
+            qs = qs.filter(tags__icontains=tag)
+
+        if sort == "oldest":
+            qs = qs.order_by("created_at", "id")
+        elif sort == "popular":
+            qs = qs.order_by("-likes_count", "-created_at", "-id")
+        elif sort == "title":
+            qs = qs.order_by("title", "-created_at")
+        else:
+            qs = qs.order_by("-is_featured", "-created_at", "-id")
+
+        posts = list(qs)
     except (OperationalError, ProgrammingError):
         posts = []
+
     return render(
         request,
         "core/blog_list.html",
         {
             "active_page": "blog",
             "posts": posts,
+            "q": q,
+            "selected_category": category,
+            "selected_tag": tag,
+            "selected_sort": sort,
+            "categories": categories,
+            "all_tags": all_tags,
         },
     )
 
@@ -539,15 +667,74 @@ def blog_detail(request, slug):
         )
     except (OperationalError, ProgrammingError):
         suggested = []
+    try:
+        feedbacks = list(post.feedbacks.all())
+        agg = post.feedbacks.aggregate(avg=Avg("rating"))
+        avg_rating = round(agg["avg"], 1) if agg["avg"] else None
+    except (OperationalError, ProgrammingError):
+        feedbacks = []
+        avg_rating = None
+
+    liked_ids = request.session.get("liked_blog_ids", [])
     return render(
         request,
         "core/blog_detail.html",
         {
             "active_page": "blog",
             "post": post,
+            "rendered_content": _render_blog_content(post.content),
             "suggested_posts": suggested,
+            "feedbacks": feedbacks,
+            "feedback_count": len(feedbacks),
+            "avg_rating": avg_rating,
+            "liked_by_me": post.pk in liked_ids,
         },
     )
+
+
+@require_POST
+def blog_like(request, slug):
+    post = get_object_or_404(BlogPost, slug=slug)
+    liked_ids = list(request.session.get("liked_blog_ids", []))
+    if post.pk in liked_ids:
+        liked_ids.remove(post.pk)
+        if post.likes_count > 0:
+            BlogPost.objects.filter(pk=post.pk, likes_count__gt=0).update(likes_count=F("likes_count") - 1)
+        liked = False
+    else:
+        liked_ids.append(post.pk)
+        BlogPost.objects.filter(pk=post.pk).update(likes_count=F("likes_count") + 1)
+        liked = True
+    request.session["liked_blog_ids"] = liked_ids
+    post.refresh_from_db(fields=["likes_count"])
+    return JsonResponse({"ok": True, "liked": liked, "likes_count": post.likes_count})
+
+
+@require_POST
+def blog_feedback(request, slug):
+    post = get_object_or_404(BlogPost, slug=slug)
+    name = (request.POST.get("name") or "").strip()[:120]
+    email = (request.POST.get("email") or "").strip()[:180]
+    comment = (request.POST.get("comment") or "").strip()[:1500]
+    try:
+        rating = int(request.POST.get("rating") or 5)
+    except ValueError:
+        rating = 5
+    rating = max(1, min(5, rating))
+
+    if not name or not comment:
+        messages.error(request, "Please enter your name and feedback message.")
+        return redirect(f"/blog/{post.slug}/#blog-feedback")
+
+    BlogFeedback.objects.create(
+        post=post,
+        name=name,
+        email=email,
+        rating=rating,
+        comment=comment,
+    )
+    messages.success(request, "Thank you! Your feedback has been submitted.")
+    return redirect(f"/blog/{post.slug}/#blog-feedback")
 
 
 def blog_image_view(request, pk):

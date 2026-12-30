@@ -244,6 +244,8 @@ def admin_dashboard(request):
             BlogPost.objects.create(
                 title=request.POST.get("title", "").strip(),
                 category=request.POST.get("category", "Update").strip() or "Update",
+                author=request.POST.get("author", "Viswik Team").strip() or "Viswik Team",
+                tags=request.POST.get("tags", "").strip()[:250],
                 excerpt=request.POST.get("excerpt", "").strip()[:280],
                 content=request.POST.get("content", "").strip(),
                 image_url=request.POST.get("image_url", "").strip(),
@@ -329,6 +331,8 @@ def admin_dashboard(request):
                 obj = get_object_or_404(BlogPost, pk=pk)
                 obj.title = request.POST.get("title", obj.title).strip()
                 obj.category = request.POST.get("category", obj.category).strip() or "Update"
+                obj.author = request.POST.get("author", obj.author).strip() or "Viswik Team"
+                obj.tags = request.POST.get("tags", obj.tags).strip()[:250]
                 obj.excerpt = request.POST.get("excerpt", obj.excerpt).strip()[:280]
                 obj.content = request.POST.get("content", obj.content).strip()
                 obj.image_url = request.POST.get("image_url", obj.image_url).strip()

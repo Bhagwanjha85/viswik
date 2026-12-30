@@ -5,15 +5,53 @@
 {% block meta_description %}Insights, updates, case studies, and practical guides on custom software, web development, mobile apps, ERP, CRM, and SEO from Viswik.{% endblock %}
 
 {% block content %}
-<section class="blog-top-strip">
+<section class="page-banner">
   <div class="container">
-    <div class="blog-strip-crumb"><a href="{% url 'home' %}">Home</a> / Blog</div>
-    <h1 class="blog-strip-title">Blog &amp; Updates</h1>
+    <div class="breadcrumb"><a href="{% url 'home' %}">Home</a> / Blog</div>
+    <h1 class="page-banner-title">Blog &amp; Updates</h1>
   </div>
 </section>
 
 <section class="blog-list-section">
   <div class="container">
+    <!-- Search, Category Filter & Sort Toolbar -->
+    <form method="get" action="{% url 'blog_list' %}" class="blog-toolbar" role="search">
+      <div class="blog-search-group">
+        <input type="text" name="q" value="{{ q }}" class="blog-input" placeholder="Search articles, author, or tags..." aria-label="Search blog posts">
+        <button type="submit" class="blog-search-btn">Search</button>
+      </div>
+
+      <div class="blog-select-group">
+        <select name="category" class="blog-select" aria-label="Filter by category" onchange="this.form.submit()">
+          <option value="">All Categories</option>
+          {% for cat in categories %}
+            <option value="{{ cat }}" {% if selected_category|lower == cat|lower %}selected{% endif %}>{{ cat }}</option>
+          {% endfor %}
+        </select>
+
+        <select name="sort" class="blog-select" aria-label="Sort blog posts" onchange="this.form.submit()">
+          <option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest First</option>
+          <option value="oldest" {% if selected_sort == 'oldest' %}selected{% endif %}>Oldest First</option>
+          <option value="popular" {% if selected_sort == 'popular' %}selected{% endif %}>Most Liked</option>
+          <option value="title" {% if selected_sort == 'title' %}selected{% endif %}>Title A&ndash;Z</option>
+        </select>
+
+        {% if q or selected_category or selected_tag or selected_sort != 'newest' %}
+          <a href="{% url 'blog_list' %}" class="blog-reset-link">Clear</a>
+        {% endif %}
+      </div>
+    </form>
+
+    {% if all_tags %}
+    <div class="blog-tags-bar" aria-label="Filter by tag">
+      <span class="blog-tags-label">Tags:</span>
+      <a href="{% url 'blog_list' %}{% if q %}?q={{ q|urlencode }}{% endif %}" class="blog-tag-item {% if not selected_tag %}is-active{% endif %}">All</a>
+      {% for t in all_tags %}
+        <a href="{% url 'blog_list' %}?tag={{ t|urlencode }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_category %}&amp;category={{ selected_category|urlencode }}{% endif %}" class="blog-tag-item {% if selected_tag|lower == t|lower %}is-active{% endif %}">{{ t }}</a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
     {% if posts %}
       <div class="blog-list-grid">
         {% for p in posts %}
@@ -24,7 +62,15 @@
           <div class="blog-list-body">
             <div class="blog-meta-line">{{ p.category }} &bull; {{ p.created_at|date:"M d, Y" }}</div>
             <h2 class="blog-list-title"><a href="{% url 'blog_detail' p.slug %}">{{ p.title }}</a></h2>
+            <div class="blog-author-line">By <strong>{{ p.author|default:"Viswik Team" }}</strong> &bull; {{ p.likes_count }} Like{{ p.likes_count|pluralize }}</div>
             {% if p.excerpt %}<p class="blog-list-excerpt">{{ p.excerpt }}</p>{% endif %}
+            {% if p.tags_list %}
+              <div class="blog-card-tags">
+                {% for tg in p.tags_list %}
+                  <a href="{% url 'blog_list' %}?tag={{ tg|urlencode }}" class="blog-tag-small">{{ tg }}</a>
+                {% endfor %}
+              </div>
+            {% endif %}
             <a href="{% url 'blog_detail' p.slug %}" class="blog-read-link">Read Article &rarr;</a>
           </div>
         </article>
@@ -32,9 +78,9 @@
       </div>
     {% else %}
       <div class="blog-empty-box">
-        <h2 class="blog-empty-title">No blog posts published yet</h2>
-        <p class="blog-empty-text">Publish articles from the Admin panel under Blog Posts and they will appear here and on the Home page.</p>
-        <a href="{% url 'home' %}" class="blog-read-link">&larr; Back to Home</a>
+        <h2 class="blog-empty-title">No matching blog posts found</h2>
+        <p class="blog-empty-text">Try clearing your search or selecting a different category or tag.</p>
+        <a href="{% url 'blog_list' %}" class="blog-read-link">View All Blog Posts &rarr;</a>
       </div>
     {% endif %}
   </div>

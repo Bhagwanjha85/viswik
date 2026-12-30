@@ -1,15 +1,16 @@
 {% extends "base.html" %}
-{% load format_text %}
+{% load static %}
 
 {% block title %}{{ post.title }} | Viswik Blog{% endblock %}
 {% block meta_description %}{{ post.excerpt|default:post.title }}{% endblock %}
 
 {% block content %}
-<section class="blog-top-strip">
+<section class="page-banner">
   <div class="container">
-    <div class="blog-strip-crumb">
+    <div class="breadcrumb">
       <a href="{% url 'home' %}">Home</a> / <a href="{% url 'blog_list' %}">Blog</a> / {{ post.category }}
     </div>
+    <h1 class="page-banner-title">{{ post.title }}</h1>
   </div>
 </section>
 
@@ -20,11 +21,10 @@
       <div class="blog-left-sticky">
         <div class="blog-meta-line">{{ post.category }}</div>
         <h2 class="blog-left-title">{{ post.title }}</h2>
-        {% if post.excerpt %}
-          <p class="blog-left-sub">{{ post.excerpt|truncatewords:22 }}</p>
-        {% else %}
-          <p class="blog-left-sub">Published {{ post.created_at|date:"F d, Y" }}</p>
-        {% endif %}
+        <p class="blog-left-sub">
+          By <strong>{{ post.author|default:"Viswik Team" }}</strong><br>
+          {{ post.created_at|date:"F d, Y" }}
+        </p>
 
         <div class="blog-status-heading">Currently Reading</div>
         <nav id="blogTocNav" class="blog-toc-nav" aria-label="Blog sections">
@@ -32,6 +32,7 @@
           {% if post.links_list %}
             <a href="#blog-links" class="blog-toc-link" data-target="blog-links">More Links &amp; Resources</a>
           {% endif %}
+          <a href="#blog-feedback" class="blog-toc-link" data-target="blog-feedback">Feedback ({{ feedback_count }})</a>
         </nav>
 
         <a href="{% url 'blog_list' %}" class="blog-back-link">&larr; All Blog Posts</a>
@@ -40,11 +41,25 @@
 
     <!-- Column 2: Main Blog Article Content -->
     <article class="blog-col-main" id="blogArticleBody">
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="blog-flash {% if 'error' in msg.tags %}is-error{% endif %}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+
       <header id="blog-overview" class="blog-article-section">
-        <div class="blog-meta-line">{{ post.category }} &bull; {{ post.created_at|date:"F d, Y" }}</div>
-        <h1 class="blog-main-title">{{ post.title }}</h1>
+        <div class="blog-meta-line">
+          {{ post.category }} &bull; {{ post.created_at|date:"F d, Y" }} &bull; By {{ post.author|default:"Viswik Team" }}
+        </div>
         {% if post.excerpt %}
           <p class="blog-main-excerpt">{{ post.excerpt }}</p>
+        {% endif %}
+        {% if post.tags_list %}
+          <div class="blog-card-tags" style="margin-bottom: 18px;">
+            {% for tg in post.tags_list %}
+              <a href="{% url 'blog_list' %}?tag={{ tg|urlencode }}" class="blog-tag-small">{{ tg }}</a>
+            {% endfor %}
+          </div>
         {% endif %}
       </header>
 
@@ -55,7 +70,20 @@
       {% endif %}
 
       <div id="blogContentFlow" class="blog-content-body">
-        {{ post.content|simple_format }}
+        {{ rendered_content }}
+      </div>
+
+      <!-- Like Action Bar -->
+      <div class="blog-engage-bar">
+        <button id="blogLikeBtn" type="button" class="blog-like-btn {% if liked_by_me %}is-liked{% endif %}"
+          data-url="{% url 'blog_like' post.slug %}" aria-pressed="{% if liked_by_me %}true{% else %}false{% endif %}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="{% if liked_by_me %}currentColor{% else %}none{% endif %}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+          </svg>
+          <span id="blogLikeLabel">{% if liked_by_me %}Liked{% else %}Like{% endif %}</span>
+          (<span id="blogLikeCount">{{ post.likes_count }}</span>)
+        </button>
+        <a href="#blog-feedback" class="blog-back-link">Leave Feedback ({{ feedback_count }})</a>
       </div>
 
       {% if post.links_list %}
@@ -70,6 +98,60 @@
         </ul>
       </section>
       {% endif %}
+
+      <!-- Reader Feedback Section (Above Footer) -->
+      <section id="blog-feedback" class="blog-feedback-block blog-article-section">
+        <div class="blog-feedback-head">
+          <h2 class="blog-links-title">Reader Feedback</h2>
+          {% if avg_rating %}
+            <span class="blog-rating-summary">Average Rating: {{ avg_rating }} / 5 ({{ feedback_count }})</span>
+          {% endif %}
+        </div>
+
+        <form method="post" action="{% url 'blog_feedback' post.slug %}" class="blog-feedback-form">
+          {% csrf_token %}
+          <div class="blog-fb-row">
+            <div>
+              <label class="blog-fb-label" for="fbName">Name *</label>
+              <input id="fbName" type="text" name="name" class="blog-input" required placeholder="Your name">
+            </div>
+            <div>
+              <label class="blog-fb-label" for="fbEmail">Email (Optional)</label>
+              <input id="fbEmail" type="email" name="email" class="blog-input" placeholder="you@example.com">
+            </div>
+            <div>
+              <label class="blog-fb-label" for="fbRating">Rating</label>
+              <select id="fbRating" name="rating" class="blog-select" style="width: 100%;">
+                <option value="5" selected>5 / 5 &mdash; Very Helpful</option>
+                <option value="4">4 / 5 &mdash; Helpful</option>
+                <option value="3">3 / 5 &mdash; Good</option>
+                <option value="2">2 / 5 &mdash; Needs Work</option>
+                <option value="1">1 / 5 &mdash; Not Helpful</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top: 12px;">
+            <label class="blog-fb-label" for="fbComment">Your Feedback *</label>
+            <textarea id="fbComment" name="comment" class="blog-input" rows="4" required placeholder="Share your thoughts, questions, or suggestions about this article..." style="resize: none;"></textarea>
+          </div>
+          <div style="margin-top: 12px;">
+            <button type="submit" class="blog-search-btn">Submit Feedback</button>
+          </div>
+        </form>
+
+        <div class="blog-fb-list">
+          {% for fb in feedbacks %}
+            <div class="blog-fb-item">
+              <div class="blog-meta-line" style="color: #2F2F2F;">
+                <strong>{{ fb.name }}</strong> &bull; Rating: {{ fb.rating }}/5 &bull; {{ fb.created_at|date:"M d, Y" }}
+              </div>
+              <p class="blog-fb-comment">{{ fb.comment }}</p>
+            </div>
+          {% empty %}
+            <p class="blog-left-sub" style="margin: 12px 0 0;">No feedback yet. Be the first to share your thoughts.</p>
+          {% endfor %}
+        </div>
+      </section>
     </article>
 
     <!-- Column 3: Relevant & Suggested Blogs -->
@@ -95,6 +177,31 @@
 
 <script>
 (function () {
+  // Like button toggle
+  var likeBtn = document.getElementById("blogLikeBtn");
+  if (likeBtn) {
+    likeBtn.addEventListener("click", function () {
+      var csrfInput = document.querySelector('input[name="csrfmiddlewaretoken"]');
+      var token = csrfInput ? csrfInput.value : "";
+      fetch(likeBtn.getAttribute("data-url"), {
+        method: "POST",
+        headers: { "X-CSRFToken": token, "X-Requested-With": "XMLHttpRequest" }
+      })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) return;
+        document.getElementById("blogLikeCount").textContent = data.likes_count;
+        document.getElementById("blogLikeLabel").textContent = data.liked ? "Liked" : "Like";
+        likeBtn.classList.toggle("is-liked", !!data.liked);
+        likeBtn.setAttribute("aria-pressed", data.liked ? "true" : "false");
+        var svg = likeBtn.querySelector("svg");
+        if (svg) svg.setAttribute("fill", data.liked ? "currentColor" : "none");
+      })
+      .catch(function () {});
+    });
+  }
+
+  // Left-column scroll status tracker
   var content = document.getElementById("blogContentFlow");
   var tocNav = document.getElementById("blogTocNav");
   if (!content || !tocNav) return;
@@ -120,13 +227,15 @@
       p.id = id;
       p.classList.add("blog-article-section");
       var words = text.split(/\s+/).slice(0, 5).join(" ");
-      var label = words + (text.split(/\s+/).length > 5 ? "..." : "");
-      sections.push({ id: id, label: label, el: p });
+      sections.push({ id: id, label: words + (text.split(/\s+/).length > 5 ? "..." : ""), el: p });
     });
   }
 
   var linksBlock = document.getElementById("blog-links");
   if (linksBlock) sections.push({ id: "blog-links", label: "More Links & Resources", el: linksBlock });
+
+  var fbBlock = document.getElementById("blog-feedback");
+  if (fbBlock) sections.push({ id: "blog-feedback", label: "Feedback", el: fbBlock });
 
   tocNav.innerHTML = "";
   sections.forEach(function (sec, idx) {
@@ -139,26 +248,20 @@
   });
 
   var tocLinks = Array.prototype.slice.call(tocNav.querySelectorAll(".blog-toc-link"));
-
   function setActive(id) {
     tocLinks.forEach(function (lnk) {
       lnk.classList.toggle("is-active", lnk.getAttribute("data-target") === id);
     });
   }
-
   function onScroll() {
     var triggerY = window.scrollY + 150;
     var activeId = sections.length ? sections[0].id : "";
     for (var i = 0; i < sections.length; i++) {
-      var rect = sections[i].el.getBoundingClientRect();
-      var top = rect.top + window.scrollY;
-      if (top <= triggerY) {
-        activeId = sections[i].id;
-      }
+      var top = sections[i].el.getBoundingClientRect().top + window.scrollY;
+      if (top <= triggerY) activeId = sections[i].id;
     }
     if (activeId) setActive(activeId);
   }
-
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 })();

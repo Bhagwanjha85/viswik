@@ -366,8 +366,15 @@ class BlogPost(models.Model):
     title = models.CharField(max_length=180)
     slug = models.SlugField(max_length=200, unique=True, blank=True)
     category = models.CharField(max_length=50, default="Update")
+    author = models.CharField(max_length=120, default="Viswik Team")
+    tags = models.CharField(
+        max_length=250,
+        blank=True,
+        help_text="Comma-separated tags (e.g. Web Development, Django, SEO)",
+    )
     excerpt = models.CharField(max_length=280, blank=True)
     content = models.TextField()
+    likes_count = models.PositiveIntegerField(default=0)
     image_file = models.FileField(upload_to="blog/", blank=True, null=True)
     image_url = models.CharField(max_length=300, blank=True)
     image_data_uri = models.TextField(blank=True)
@@ -413,5 +420,25 @@ class BlogPost(models.Model):
                 items.append({"label": line, "url": line})
         return items
 
+    def tags_list(self):
+        return [t.strip() for t in (self.tags or "").split(",") if t.strip()]
+
     def __str__(self):
         return f"{self.category}: {self.title}"
+
+
+class BlogFeedback(models.Model):
+    """Reader feedback / comments submitted on blog detail pages."""
+
+    post = models.ForeignKey(BlogPost, on_delete=models.CASCADE, related_name="feedbacks")
+    name = models.CharField(max_length=120)
+    email = models.EmailField(blank=True)
+    rating = models.PositiveSmallIntegerField(default=5)
+    comment = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+    def __str__(self):
+        return f"{self.name} ({self.rating}/5) on {self.post.title}"
